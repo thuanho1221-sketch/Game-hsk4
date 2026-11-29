@@ -21,17 +21,40 @@
 .brand-name,.teacher-proud{font-weight:700}
 .modal .teacher-item:first-of-type{margin-top:20px}
 .modal-close:hover{background:#dcebdc}
-.home-art .scene-svg{filter:drop-shadow(0 12px 14px #24574918)}
+.home-art .scene-svg{filter:drop-shadow(0 14px 18px #1e4d4122)}
 .option.selected{position:relative}
+.stage-head-left{display:flex;flex-direction:column;align-items:flex-start;gap:7px;pointer-events:auto}
+.stage-label .role-tag{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:#4f786c}
+.stage-label .patient-sub{display:block;font-size:11px;font-weight:600;letter-spacing:0;color:#628278;margin-top:2px}
+.zoom-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:11px;border:1px solid #ffffffed;background:#fffef8e0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#355e54;font-size:11px;font-weight:700;box-shadow:0 4px 12px #1c443a12;transition:background .15s,transform .15s,border-color .15s}
+.zoom-btn:hover{background:#fff;border-color:var(--accent)}
+.zoom-btn[aria-pressed="true"]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+.zoom-btn svg{width:14px;height:14px;flex:none}
+.scene-svg{transition:transform .52s cubic-bezier(.22,.88,.26,1);transform-origin:42% 45%;will-change:transform}
+.stage-card.is-closeup .scene-svg{transform:scale(1.34) translate(22px,18px)}
+. scene-actor,[data-actor]{cursor:pointer}
+.virus.is-bonked .virus-bob{animation:virus-bonk .52s cubic-bezier(.2,.9,.3,1.3)!important}
+@keyframes virus-bonk{0%{transform:scale(1)}30%{transform:scale(1.32,.68) rotate(-14deg)}65%{transform:scale(.86,1.18) rotate(10deg)}100%{transform:scale(1)}}
+.scene-bubble{position:absolute;z-index:4;left:50%;top:96px;transform:translateX(-50%);background:#fffef7f2;border:1.5px solid var(--accent);color:#1d4a43;padding:7px 13px;border-radius:14px;font-size:12px;font-weight:650;box-shadow:0 8px 22px #173d3522;pointer-events:none;white-space:nowrap;animation:bubble-pop .25s cubic-bezier(.2,.9,.3,1.2) both}
+.scene-bubble b{font-family:var(--cn);color:var(--accent);font-size:14px;margin-right:5px}
+@keyframes bubble-pop{from{opacity:0;transform:translate(-50%,8px) scale(.86)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.step-box{margin-top:8px;padding-top:8px;border-top:1px solid #e4ece6}
+.step-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.step-count{color:#7c948b;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0 7px}
+.step-bars span{height:5px;border-radius:99px;background:#dfe8e2;transition:background .25s,transform .25s}
+.step-bars span.done{background:var(--accent);opacity:.65}
+.step-bars span.active{background:var(--accent);transform:scaleY(1.22)}
+.step-action{font-size:12.5px;font-weight:750;color:#1d4942;line-height:1.3}
 .is-win .virus{animation:none}
 .is-win .virus .virus-bob{animation:virus-pop .95s ease-in both}
 .recovered-patient,.patient-soul{opacity:0;visibility:hidden;pointer-events:none}
 .is-win .lying-patient{opacity:0;transition:opacity .25s}
 .is-win .recovered-patient{visibility:visible;opacity:1}
-.is-win .sit-up-motion{transform-box:view-box;transform-origin:310px 365px;animation:patient-sit-up 1.05s cubic-bezier(.2,.8,.25,1) both}
+.is-win .sit-up-motion{transform-box:view-box;transform-origin:270px 330px;animation:patient-sit-up 1.05s cubic-bezier(.2,.8,.25,1) both}
 .thumb-motion{transform-box:fill-box;transform-origin:50% 85%}
 .is-win .thumb-motion{animation:thumb-salute .65s ease-in-out 1.05s 2}
-.is-win .doctor-hands{opacity:.25;transition:opacity .4s}
+.is-win .doctor-hands{opacity:.22;transition:opacity .4s}
 .is-fail .lying-patient{opacity:.62;filter:saturate(.5);transition:opacity .6s}
 .is-fail .breathing,.is-fail .ecg-trace,.is-fail .bag-shape,.is-fail .drop,.is-fail .cpr-impact{animation:none}
 .is-fail .patient-soul{visibility:visible;animation:soul-ascend 2.9s ease-in-out forwards}
@@ -42,10 +65,17 @@
 @media(prefers-reduced-motion:reduce){.is-win .sit-up-motion,.is-win .thumb-motion{animation:none;transform:none}.is-fail .patient-soul{animation:none;opacity:.9;transform:translateY(-95px)}}
 .reader-foot .primary:disabled{box-shadow:none}
 .passage:focus{outline-offset:1px}
-@media(max-width:800px){.keyboard-only{display:none}.reader-head{align-items:flex-start}.reader-head .eyebrow{line-height:1.5;max-width:65%}}
+@media(max-width:800px){.keyboard-only{display:none}.reader-head{align-items:flex-start}.reader-head .eyebrow{line-height:1.5;max-width:65%}.stage-label .patient-sub,.step-box{display:none}.zoom-btn{padding:4px 8px;font-size:9.5px;border-radius:8px;gap:4px}.zoom-btn svg{width:11px;height:11px}.stage-head-left{gap:4px}.scene-bubble{top:8px;font-size:10.5px;padding:5px 10px}}
 @media(max-width:380px){.brand-caption{font-size:6px}.tools{gap:3px}.tool{min-width:30px;height:30px;padding:0 5px}.brand-mark{width:30px;height:30px}.brand{gap:6px}.brand-name{font-size:16.5px}.topbar{gap:4px}.stage-bottom{max-width:130px}}
-@media(max-width:800px) and (max-height:680px){.stage-card{height:84px}.stage-top{top:5px}.stage-bottom{bottom:5px}.stage-label{font-size:7px;padding:3px 6px}.stage-label strong{font-size:10px}.case-chip{font-size:7px;padding:3px 6px}.passage{min-height:54px}.reader-head .eyebrow{font-size:7px}.reading-tag{font-size:7px}.scroll-notice{font-size:7px}.home-meta span{display:none}}
-@media(max-height:530px) and (min-width:650px){.stage-card{height:auto}.stage-bottom{max-width:none}.reader-head{display:none}.large-type .passage{font-size:18px}.large-type .option{font-size:15px}}
+@media(max-width:800px) and (max-height:680px){.stage-card{height:84px}.stage-top{top:5px}.stage-bottom{bottom:5px}.stage-label{font-size:7px;padding:3px 6px}.stage-label strong{font-size:10px}.case-chip{font-size:7px;padding:3px 6px}.zoom-btn{display:none}.passage{min-height:54px}.reader-head .eyebrow{font-size:7px}.reading-tag{font-size:7px}.scroll-notice{font-size:7px}.home-meta span{display:none}}
+@media(max-height:530px) and (min-width:650px){.stage-card{height:auto}.stage-bottom{max-width:none}.step-box{display:none}.reader-head{display:none}.large-type .passage{font-size:18px}.large-type .option{font-size:15px}}
+.scene-host.has-3d{inset:30px 0 142px}
+.hospital-canvas{display:block;width:100%;height:100%;position:absolute;inset:0;border:0;outline:0;cursor:pointer}
+.has-3d>.scene-svg{visibility:hidden;pointer-events:none}
+.home-art .hospital-canvas{border-radius:24px}
+.home-art.has-3d{isolation:isolate;min-height:280px}
+.home-sticker{z-index:2}
+@media(max-width:800px){.scene-host.has-3d{inset:4px 4px 4px 104px}.home-art.has-3d{min-height:135px}.home-art .hospital-canvas{border-radius:16px}}
 </style>
 </head>
 <body>
@@ -69,7 +99,7 @@
  <main class="play" id="play" hidden>
   <div class="clockbar"><div class="clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6M12 2v3M18.5 5l1.5-1.5"/></svg><span id="clockText" role="timer" aria-label="Thời gian còn lại">03:00</span></div><div class="time-main"><div class="time-meta"><span id="clockCaption">THỜI GIAN CỨU HỘ · 180 GIÂY</span><span id="caseMode">Lượt đầu</span></div><div class="time-track" role="progressbar" id="timeProgress" aria-label="Thời gian còn lại" aria-valuemin="0" aria-valuemax="180" aria-valuenow="180"><div class="time-fill" id="timeFill"></div></div></div><div class="dots" id="dots" aria-label="Tiến độ 10 ca"></div></div>
   <div class="game-layout">
-   <section class="stage-card" id="stageCard" aria-label="Hoạt cảnh cấp cứu"><div class="stage-top"><div class="stage-label" id="doctorTag">ĐỘI CỨU HỘ<strong>Bác sĩ An</strong></div><div class="case-chip"><span class="live-dot"></span><span id="sceneStatus">Đang cấp cứu</span></div></div><div class="scene-host" id="sceneHost"></div><div class="stage-bottom"><div class="procedure-name"><span class="procedure-symbol" id="procedureSymbol">CPR</span><span id="procedureName">Ép tim hoạt hình</span></div><div class="procedure-detail" id="procedureDetail">Chọn đúng để hoàn tất can thiệp.</div><div class="patient-status"><span>BỆNH NHÂN · <b id="patientName">Linh</b></span><b id="vitalText">Đang được hỗ trợ</b></div></div></section>
+   <section class="stage-card" id="stageCard" aria-label="Hoạt cảnh cấp cứu"><div class="stage-top"><div class="stage-head-left"><div class="stage-label" id="doctorTag"><span class="role-tag" id="doctorRole">NỮ BÁC SĨ</span><strong id="doctorName">Bác sĩ An</strong><span class="patient-sub" id="patientSub">BN Linh · Nữ</span></div><button class="zoom-btn" id="zoomBtn" type="button" aria-pressed="false" title="Đổi góc nhìn cận cảnh / toàn cảnh"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4M8.5 6v5M6 8.5h5" stroke-linecap="round"/></svg><span id="zoomLabel">Cận cảnh</span></button></div><div class="case-chip"><span class="live-dot"></span><span id="sceneStatus">Đang cấp cứu</span></div></div><div class="scene-bubble" id="sceneBubble" hidden></div><div class="scene-host" id="sceneHost"></div><div class="stage-bottom"><div class="procedure-name"><span class="procedure-symbol" id="procedureSymbol">CPR</span><span id="procedureName">Ép tim hoạt hình</span></div><div class="procedure-detail" id="procedureDetail">Chọn đúng để hoàn tất can thiệp.</div><div class="step-box" id="stepBox"><div class="step-head"><span class="step-phase" id="stepPhase">TIẾP NHẬN</span><span class="step-count" id="stepCount">1 / 6</span></div><div class="step-bars" id="stepBars" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span><span></span></div><div class="step-action" id="stepAction">Kiểm tra phản ứng</div></div><div class="patient-status"><span>Bác sĩ · <b id="doctorMood">Tập trung</b></span><span>Bệnh nhân · <b id="patientName" hidden>Linh</b><b id="vitalText">Mệt mỏi</b></span></div></div></section>
    <section class="reader" aria-label="Bài đọc và đáp án"><div class="reader-head"><div class="eyebrow" id="readingLabel">CA 01 · ĐỌC HIỂU</div><span class="reading-tag">180 giây · 1 đáp án đúng</span></div><div class="passage" id="passage" lang="zh-CN" tabindex="0" aria-label="Đoạn đọc tiếng Trung"></div><div class="scroll-notice" id="scrollNotice">Cuộn trong đoạn đọc để xem hết nội dung ↕</div><p class="question-prompt" lang="zh-CN">根据这段话，可以知道：</p><div class="options" id="options" role="radiogroup" aria-label="Chọn một đáp án"></div><div class="reader-foot"><div class="answer-hint" id="answerHint">Chọn một nhận định đúng.<br><span class="keyboard-only">Phím 1–4 / A–D · Enter xác nhận</span></div><button class="btn primary confirm" id="confirmBtn" disabled>Xác nhận <span aria-hidden="true">→</span></button></div></section>
   </div>
  </main>
@@ -78,361 +108,1335 @@
 <div class="overlay" id="overlay" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"></section></div>
 <canvas class="fx-canvas" id="fx" aria-hidden="true"></canvas><div class="toast" id="toast" role="status" hidden></div><div class="sr-only" role="status" aria-live="polite" id="announcement"></div>
 <script>const CONTENT = {"duration":180,"version":"hanyu-emergency-bai4-v1","vocabulary":[["约会","yuēhuì","Cuộc hẹn"],["缘分","yuánfèn","Duyên phận"],["流行","liúxíng","Thịnh hành, phổ biến"],["功夫","gōngfu","Võ thuật, công phu"],["不但","búdàn","Không những"],["而且","érqiě","Mà còn"],["做人","zuòrén","Cách làm người, đối nhân xử thế"],["道理","dàolǐ","Đạo lý, lẽ phải"],["挣","zhèng","Kiếm (tiền)"],["出息","chūxi","Tiền đồ, triển vọng; sự thành đạt"],["选择","xuǎnzé","Lựa chọn"],["后悔","hòuhuǐ","Hối hận"],["交朋友","jiāo péngyou","Kết bạn"],["文化","wénhuà","Văn hóa"],["元素","yuánsù","Yếu tố"],["唐装","tángzhuāng","Đường trang, kiểu trang phục Trung Hoa"],["学费","xuéfèi","Học phí"],["因此","yīncǐ","Vì vậy, do đó"],["认真","rènzhēn","Nghiêm túc, chăm chú"],["厨师","chúshī","Đầu bếp"],["流","liú","Chảy"],["口水","kǒushuǐ","Nước bọt"],["导游","dǎoyóu","Hướng dẫn viên du lịch"],["其实","qíshí","Thực ra"]],"levels":[{"id":1,"title":"缘分与选择","vn":"Duyên phận và lựa chọn","procedure":"CPR","method":"Ép tim hoạt hình","action":"cpr","doctor":"Bác sĩ An","patient":"Linh","accent":"#18a993","soft":"#dff6ef","text":["小林在书店认识了小雨，觉得两人很有缘分。他想再见她，却一直没有主动联系，心想：“有缘分，我们自然会再见。”","一个月过去了，他们始终没有见面。小林不想再等，便主动发消息，约小雨周六喝茶。小雨很高兴地答应了。","这次约会让小林明白：有些时候，只靠缘分还不够。自己主动做出选择，才能把握自己的命运。"],"options":["有缘分的人，不用联系也一定会再见。","小林主动做出选择，争取到了见面的机会。","小雨先联系小林，邀请他周六一起喝茶。","小林觉得自己和小雨没有缘分，所以不再等了。"],"answer":1,"evidence":["小林不想再等，便主动发消息，约小雨周六喝茶。"],"explanation":"Tiểu Lâm ngừng chờ đợi và chủ động hẹn Tiểu Vũ uống trà. Duyên phận tạo cơ hội; hành động giúp anh nắm lấy cơ hội ấy. Không có chi tiết Tiểu Vũ là người chủ động mời.","words":["缘分","约会","选择"],"extra":[["把握命运","Nắm lấy vận mệnh"]],"sources":[]},{"id":2,"title":"功夫走向世界","vn":"Công phu đến với thế giới","procedure":"AED","method":"Máy khử rung hoạt hình","action":"aed","doctor":"Bác sĩ Minh","patient":"Nam","accent":"#4889d9","soft":"#e6f0ff","text":["中国功夫有很长的历史。很早以前，人们就开始练功夫，用来保护自己、锻炼身体。后来，功夫走进了电影。","二十世纪七十年代，李小龙的电影让世界上更多的人认识了中国功夫。后来，成龙又把功夫和幽默结合起来，让观众看得既紧张又开心。","随着这些电影越来越流行，中国功夫也被更多人了解和喜爱。电影成了一扇窗，让世界看到了中国功夫的精彩。"],"options":["中国功夫是在拍电影的过程中产生的。","李小龙和成龙的功夫电影风格完全一样。","功夫电影帮助中国功夫走向了世界。","二十世纪七十年代，很多人才开始练中国功夫。"],"answer":2,"evidence":["随着这些电影越来越流行，中国功夫也被更多人了解和喜爱。"],"explanation":"Điện ảnh giúp nhiều người trên thế giới biết đến võ thuật Trung Quốc. Đoạn đọc phân biệt phong cách Lý Tiểu Long và Thành Long. Bài nói nhiều người biết đến công phu vào thập niên 1970; không khẳng định thời điểm nhiều người bắt đầu tập võ.","words":["功夫","流行"],"extra":[["李小龙","Lý Tiểu Long"],["成龙","Thành Long"]],"sources":[["QAGOMA · Action, Hong Kong Style","https://www.qagoma.qld.gov.au/cinema/program/action-hong-kong-style"],["China Culture · Centennial of China's Kung Fu Film","https://en.chinaculture.org/library/2008-01/18/content_72882_3.htm"]]},{"id":3,"title":"不用说话的语言","vn":"Ngôn ngữ không cần lời nói","procedure":"OXY","method":"Hỗ trợ bằng mặt nạ oxy","action":"oxygen","doctor":"Bác sĩ Mai","patient":"Hà","accent":"#8871c8","soft":"#f0eafa","text":["太极拳是中国的传统功夫，练习太极拳有助于保持健康。它的动作看起来缓慢柔和，却不代表没有力量。","太极拳不但是一门功夫，而且还是一种语言。来自世界各地的人，即使语言不通，也可以通过动作一起练习、互相交流。这种“语言”不需要翻译，也能让人们交上朋友。","太极拳里还藏着做人的道理：“以柔克刚”。与人相处时，不一定要以硬对硬。有时候，退一步，换一种温和的方法，反而更容易解决问题。"],"options":["想通过太极拳交朋友，必须先学会汉语。","太极拳的动作缓慢柔和，所以没有力量。","与人相处时，只有态度强硬才能解决问题。","练太极拳不但能让人保护健康，而且还能让人理解一些深藏在中国文化中的道理。"],"answer":3,"evidence":["练习太极拳有助于保持健康。","太极拳里还藏着做人的道理：“以柔克刚”。"],"explanation":"Thái Cực Quyền được giới thiệu như một cách rèn luyện sức khỏe, giao lưu qua động tác và tìm hiểu đạo lý ứng xử mềm dẻo. Người tập không bắt buộc phải nói cùng một ngôn ngữ.","words":["不但","而且","做人","道理","交朋友"],"extra":[["以柔克刚","Lấy nhu thắng cương"],["太极拳","Thái Cực Quyền"]],"sources":[["Tư liệu về Thái Cực Quyền · Trường Lạc","https://www.fzcl.gov.cn/xjwz/zwgk/zfxxgkzdgz/ggwhty/whycbh/202603/t20260327_5301639.htm"]]},{"id":4,"title":"挣钱背后的责任","vn":"Trách nhiệm sau việc kiếm tiền","procedure":"IV","method":"Catheter tĩnh mạch · không lộ kim","action":"catheter","doctor":"Bác sĩ Khoa","patient":"Phúc","accent":"#d78664","soft":"#fff0e7","text":["在一些人眼里，男人就应该挣钱养家。挣得多，才算有出息；挣得少，就容易被人看不起。","小周每天加班，回到家时，孩子已经睡了。父母需要照顾，孩子还要上学，每个月都有不少钱要花。他不敢轻易换工作，也不敢停下来休息。","朋友问他：“这么累，为什么不休息几天？”他说：“我也想轻松一点，可一家人还等着我呢。”","对他来说，挣钱不只是为了让别人觉得自己有出息，更是为了让家人过上好日子。他不是不想说出心里的话，而是怕自己不再是妻子和孩子眼中那个完美的父亲。"],"options":["小周之所以挣钱，就是因为他背后还有很多家人。","小周每天加班，是因为他觉得工作比家人更重要。","小周已经挣够了钱，准备停下工作休息一段时间。","如果小周挣不出钱，妻子孩子都会小看他。"],"answer":0,"evidence":["我也想轻松一点，可一家人还等着我呢。","更是为了让家人过上好日子。"],"explanation":"Tiểu Chu làm việc để gánh vác gia đình. Nỗi sợ mất hình tượng là suy nghĩ của anh; bài không xác nhận vợ con thật sự sẽ coi thường anh khi anh thiếu tiền. Anh mong được nghỉ, chứ không xem công việc quan trọng hơn người thân.","words":["挣","出息"],"extra":[["养家","Nuôi sống, gánh vác gia đình"],["看不起／小看","Xem thường"]],"sources":[]},{"id":5,"title":"让选择变得更好","vn":"Vun đắp cho lựa chọn của mình","procedure":"BVM","method":"Bóng bóp hỗ trợ hô hấp","action":"bag","doctor":"Bác sĩ Vy","patient":"Khánh","accent":"#279cab","soft":"#e3f5f8","text":["毕业时，小陈选择留在家乡工作，朋友选择去了大城市。几年后，看到朋友挣得更多，小陈常常后悔自己的选择：“当初要是跟他一起走就好了。”","可是，朋友却说：“我也羡慕你，能经常陪着父母，还能跟自己的爱人过平静的日子。”小陈这才发现，自己总看到别人生活中好的一面，却忘了每条路都有自己的困难。","其实，没有绝对正确的选择。与其一直后悔，不如用行动，让自己的选择成为最适合自己的选择。重要的不只是当初选了什么，更是选择以后，你怎样走下去。"],"options":["小陈后悔留在家乡，是因为他不能经常陪父母。","比起一直后悔，选择之后的行动更重要。","在大城市挣钱更多，说明去大城市一定是正确的选择。","小陈的朋友已经放弃了大城市的工作，回到了家乡。"],"answer":1,"evidence":["与其一直后悔，不如用行动，让自己的选择成为最适合自己的选择。"],"explanation":"Hai người nhìn thấy những điều đáng quý trong cuộc sống của nhau. Ý chính là hành động sau lựa chọn quan trọng hơn việc chỉ tiếc nuối. Bài không kể người bạn đã về quê, cũng không coi thu nhập cao là bằng chứng của lựa chọn đúng tuyệt đối.","words":["后悔","选择","其实"],"extra":[["与其……不如……","Thay vì… thì nên…"]],"sources":[]},{"id":6,"title":"礼物什么时候打开","vn":"Khi nào nên mở quà?","procedure":"MIST","method":"Máy khí dung hoạt hình","action":"nebulizer","doctor":"Bác sĩ Quân","patient":"Trúc","accent":"#c4759c","soft":"#fcecf4","text":["如果你收到一份礼物，你会当着送礼人的面拆开，还是先道谢，等回家以后再打开？你的回答，往往与你的文化背景有关。","在一些西方国家，送礼物的人往往希望对方当面拆开礼物。他们期待看到对方惊喜、开心的样子，觉得这样的反应表达了对礼物的喜爱。","而在中国的一些传统礼节中，人们更习惯先收下礼物、表示感谢，回家以后再打开。他们认为，不急着看礼物，能表现自己的礼貌和修养，也说明自己重视的是对方的心意。","交朋友时，了解彼此的文化很重要。同样是表达感谢，有人直接表现出来，有人选择含蓄表达。"],"options":["西方人希望对方当面拆礼物，是为了判断对方有没有修养。","把礼物带回家再打开，说明收礼物的人不喜欢这份礼物。","不同文化中，人们表达感谢和礼貌的方式可能不一样。","和外国人交朋友时，只按自己的习惯收礼物就不会产生误会。"],"answer":2,"evidence":["同样是表达感谢，有人直接表现出来，有人选择含蓄表达。"],"explanation":"Trong những bối cảnh được nêu, mở quà trước mặt người tặng chia sẻ niềm vui; mở sau có thể thể hiện sự ý tứ. Cách biểu đạt khác nhau không đồng nghĩa người nhận không thích quà. Bài dùng ‘một số’ để tránh quy thành thói quen của mọi người.","words":["文化","交朋友"],"extra":[["含蓄","Kín đáo, hàm súc"],["修养","Sự tu dưỡng, ý tứ"]],"sources":[["Emily Post · Giving and Receiving Gifts","https://emilypost.com/advice/five-step-childrens-manners-makeover-for-the-holidays-step-5-giving-and-receiving-gifts"],["China Story · Don't Open Gifts in Front of Others","https://www.chinastory.cn/ywdbk/english/v1/detail/20190721/1012700000042741563696634994816856_1.html"]]},{"id":7,"title":"唐装里的文化","vn":"Văn hóa trong Đường trang","procedure":"DRIP","method":"Truyền dịch · ánh sáng theo giọt","action":"drip","doctor":"Bác sĩ Nhi","patient":"Huy","accent":"#ae8d39","soft":"#fff5d9","text":["“唐装”这两个字中，“唐”就是“唐朝”“唐人”里的“唐”，“装”指衣服。但今天常说的唐装，不是唐朝的衣服，而是根据清朝的马褂改进的。它保留了传统元素，也有现代设计。过年、参加婚礼或家庭聚会时，人们都可以穿唐装。"],"options":["今天的唐装就是唐朝的衣服。","唐装只能在过年的时候穿。","杨贵妃、唐明皇、李白等唐代人物，平时穿的就是我们今天说的唐装。","唐装既有传统元素，也有现代特点。"],"answer":3,"evidence":["它保留了传统元素，也有现代设计。"],"explanation":"唐装 trong đoạn này là kiểu trang phục hiện đại cải biên từ 马褂 thời Thanh, kết hợp yếu tố truyền thống và thiết kế hiện đại. Chữ 唐 trong tên không có nghĩa đây chính là trang phục của các nhân vật đời Đường.","words":["唐装","元素"],"extra":[["马褂","Kiểu áo khoác ngắn thời Thanh"]],"sources":[["Bài tham khảo Maigoo do giáo viên cung cấp","https://m.maigoo.com/goomai/314830.html"],["Bộ Ngoại giao Trung Quốc · 新唐装","https://www.fmprc.gov.cn/ziliao_674904/zt_674979/dnzt_674981/qtzt/zggcddwjw100ggs/gg/202208/t20220824_10750732.shtml"]]},{"id":8,"title":"不愿多说的帮助","vn":"Giúp đỡ mà không kể nhiều","procedure":"ECG","method":"Theo dõi tín hiệu điện tim","action":"ecg","doctor":"Bác sĩ Sơn","patient":"An","accent":"#5b9e75","soft":"#e8f5e9","text":["汪金权是一位山区老师。有些学生交不起学费，也没钱吃饭，因此他常拿出自己的工资帮助他们。有时，他自己反而要借钱吃饭。他却不愿多谈这些事，还请记者少写一点。在他看来，帮助学生、教好学生，是老师应该做的事。"],"options":["汪老师虽然没有钱，但是帮助学生一点儿也不会影响到他的生活。","汪老师帮助学生，是为了让记者多写自己的事。","汪老师之所以帮助学生，不是为了自己，而是觉得这只是老师应该做的事。","汪老师只关心学生的学费，不太关心他们的日常生活。"],"answer":2,"evidence":["在他看来，帮助学生、教好学生，是老师应该做的事。"],"explanation":"Thầy dùng lương giúp học sinh học tập và sinh hoạt, đôi khi chính thầy phải vay tiền ăn. Thầy xem đó là việc giáo viên nên làm và không muốn được viết nhiều về việc tài trợ. Vì vậy A, B và D không phù hợp với nội dung.","words":["学费","因此"],"extra":[["汪金权","Uông Kim Quyền, giáo viên ở Hồ Bắc"]],"sources":[["Bộ Giáo dục Trung Quốc · 汪金权简历 · 02/04/2011","https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/s3582/s4672/s4896/s4898/201104/t20110402_116463.html"],["中国教育报 · bản đăng lại trên 凤凰网 · 25/06/2010","https://gongyi.ifeng.com/special/xcjs2010/content-0/detail_2010_06/25/1672415_0.shtml"]],"sourceNote":"Dựa trên tư liệu đã kiểm chứng về 汪金权; không khẳng định đây chính là nhân vật trong video Bilibili được gửi. Chi tiết có nguồn là thầy không muốn báo chí nhắc nhiều, không phải giấu hoàn toàn người được giúp."},{"id":9,"title":"藏在饭菜里的爱","vn":"Tình yêu trong bữa cơm","procedure":"SCAN","method":"Siêu âm hỗ trợ · trên lớp chăn","action":"ultrasound","doctor":"Bác sĩ Hân","patient":"Bình","accent":"#b37b52","soft":"#fff0e2","text":["结婚三十年，丈夫从没对妻子说过“我爱你”。他不是厨师，却每天认真给她做饭。刚结婚时，妻子有一次没把菜做好，还烫伤了手。从那以后，做饭就成了他的事。原来，有些爱不用说，也能在每天的饭菜里尝到。"],"options":["丈夫每天做饭，是因为他是一名厨师。","爱情的浪漫藏在最简单的小事里，比如每天坚持为对方做饭。","妻子是在结婚三十年后，才第一次烫伤了手。","丈夫不说“我爱你”，是因为他做饭做得太好吃了。"],"answer":1,"evidence":["他不是厨师，却每天认真给她做饭。","原来，有些爱不用说，也能在每天的饭菜里尝到。"],"explanation":"Người chồng chăm sóc vợ qua hành động đều đặn mỗi ngày. Việc vợ bị bỏng xảy ra lúc mới cưới. Độ ngon của thức ăn không phải lý do bài đưa ra để giải thích việc anh không nói ‘anh yêu em’.","words":["厨师","认真"],"extra":[["烫伤","Bị bỏng"],["没把菜做好","Nấu món ăn không thành công"]],"sources":[]},{"id":10,"title":"懒妇","vn":"Chuyện cười người vợ lười","procedure":"AIR","method":"Máy hỗ trợ hô hấp hoạt hình","action":"ventilator","doctor":"Bác sĩ Tùng","patient":"Thư","accent":"#6383bf","soft":"#eaf0ff","text":["大家出来旅游已经两个星期了。导游讲了《懒妇》的故事：有个女人非常懒。丈夫要出门五天，便做了个大饼挂在她脖子上。她吃完嘴边的一块后，看着剩下的饼流口水，却不肯动手。等丈夫回来，她已经饿死了。","导游还幽默地说：“回家的时候，不知道我的妻子怎么样了。”"],"options":["丈夫没注意妻子，让她懒死了。","妻子的死亡，是因为她自己太懒了。","妻子想自己吃饼，不愿意让别人喂她，所以最后饿死了。","丈夫准备的饼太少，妻子很快就吃完了。"],"answer":1,"evidence":["她吃完嘴边的一块后，看着剩下的饼流口水，却不肯动手。"],"explanation":"Người vợ vẫn còn bánh nhưng không chịu đưa phần bánh còn lại tới miệng. Cái chết trong truyện cười phóng đại bắt nguồn từ chính sự lười biếng. Lời đùa của hướng dẫn viên liên hệ việc anh đã xa nhà hai tuần; không xác nhận chuyện gì thật sự xảy ra với vợ anh.","words":["导游","流","口水"],"extra":[["懒妇","Người vợ lười"],["脖子","Cổ"],["喂","Đút cho ăn"]],"sources":[["古代汉语课本 第一册 · bài 懒妇 từ 笑林广记","https://www.jyangkul.net/in-class%20textbooks/For%20more/gudaihanyukeben%201.pdf"]],"sourceNote":"Phóng tác truyện cười 《笑林广记·懒妇》. Khung cảnh hướng dẫn viên, chi tiết 流口水 và lời đùa cuối được thêm cho bài học."}]};</script>
-<script>// Crisp cel-shaded comic SVG artwork engine (100% offline, zero heavy filter lag).
-const INK='#1c3d44';
-function outcomeArt(level,skin,hair,blanket){
- return `<g class="recovered-patient">
+<script>// 3D Volumetric Clay/Toy SVG Engine (100% offline, GPU-smooth radial/linear 3D shading).
+function shade(hex,pct){
+ const n=parseInt(hex.slice(1),16),f=pct<0?1+pct/100:1-pct/100,t=pct<0?0:255;
+ const r=Math.round(((n>>16)&255)*f+t*(1-f)),g=Math.round(((n>>8)&255)*f+t*(1-f)),b=Math.round((n&255)*f+t*(1-f));
+ return `#${((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}`;
+}
+const DOC_FEMALE=[true,false,true,false,true,false,true,false,true,false];
+const PAT_FEMALE=[true,false,true,false,false,true,false,true,false,true];
+const STEP_PHASES=['TIẾP NHẬN','CHẨN ĐOÁN','CHUẨN BỊ','CAN THIỆP','THEO DÕI','HOÀN TẤT'];
+const CLINICAL_STEPS={
+ cpr:['Kiểm tra phản ứng','Mở thông đường thở','Đặt tay đúng vị trí ngực','Ấn ngực nhịp nhàng 3D','Theo dõi mạch & nhịp thở','Hoàn tất hồi sức tim phổi'],
+ aed:['Kiểm tra phản ứng','Khởi động máy khử rung AED','Dán điện cực lên ngực','Phân tích nhịp tim tự động','Sẵn sàng xung điện an toàn','Hoàn tất khử rung tim'],
+ oxygen:['Đo độ bão hòa SpO₂','Kiểm tra bình oxy 3D','Điều chỉnh lưu lượng khí','Đặt mặt nạ oxy ôm kín','Theo dõi nhịp thở sâu','Hoàn tất hỗ trợ oxy'],
+ catheter:['Sát khuẩn vùng cổ tay','Chuẩn bị ống thông tĩnh mạch','Cố định băng dán êm','Mở khóa đường truyền','Kiểm tra tốc độ nhỏ giọt','Hoàn tất đặt catheter'],
+ bag:['Kiểm tra đường thở','Lắp bóng bóp Ambu 3D','Áp kín mặt nạ hô hấp','Bóp bóng nhịp nhàng','Quan sát lồng ngực nâng','Hoàn tất thông khí bóng bóp'],
+ nebulizer:['Chuẩn bị dung dịch khí dung','Bật máy tạo sương mịn','Đặt mặt nạ khí dung','Hít sương thuốc đều đặn','Lắng nghe phổi thông thoáng','Hoàn tất liệu pháp khí dung'],
+ drip:['Kiểm tra túi dịch truyền','Lắp dây qua bơm tiêm điện','Cài đặt tốc độ giọt ánh sáng','Theo dõi giọt rơi đều','Kiểm tra sắc mặt bệnh nhân','Hoàn tất truyền dịch'],
+ ecg:['Lau sạch vùng ngực','Gắn 3 điện cực màu 3D','Kết nối cáp lên màn hình','Quan sát sóng QRS chuẩn','Đánh giá nhịp xoang ổn định','Hoàn tất theo dõi điện tim'],
+ ultrasound:['Thoa gel siêu âm ấm','Đặt đầu dò lên vùng bụng','Quét hình ảnh 3D mượt mà','Quan sát nhịp đập trên máy','Lưu kết quả chẩn đoán','Hoàn tất siêu âm hỗ trợ'],
+ ventilator:['Kiểm tra máy thở ICU','Lắp ống dẫn khí lượn sóng','Chỉnh áp lực thở êm ái','Đồng bộ nhịp thở bệnh nhân','Theo dõi thông số phổi','Hoàn tất hỗ trợ máy thở']
+};
+const CHAR_QUOTES={
+ doctor:[['加油！','Tập trung đọc kỹ từng câu nhé!'],['别慌！','Bình tĩnh, tìm câu làm căn cứ nào!'],['快救人！','Chọn đáp án đúng để cứu bệnh nhân!'],['稳住！','Chúng ta sắp làm được rồi!']],
+ patient:[['哎呀…','Ui da… đầu óc quay cuồng quá!'],['救命呀！','Bác sĩ ơi cứu tôi với!'],['好累哦…','Virus làm tôi mệt lả rồi…'],['拜托啦！','Trông cậy cả vào bạn đấy!']],
+ nurse:[['准备好了！','Dụng cụ cấp cứu đã sẵn sàng!'],['看提示！','Đọc kỹ câu hỏi trước khi xác nhận nhé!'],['加油加油！','Cố lên! Đội y tá cổ vũ bạn!']],
+ virus:[['嘿嘿！','Hê hê! Đố bạn chọn đúng đấy!'],['别戳我！','Á! Đừng chọc vào đầu tôi!'],['溜了溜了！','Bạn mà trả lời đúng là tụi tôi tiêu đời!']]
+};
+
+// Seamless one-piece 3D limb & anatomy builders (zero detached joint circles)
+function limb3D(sx,sy,ex,ey,wx,wy,w,shadowCol,midCol,hiCol){
+ return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M${sx} ${sy+1.5}Q${ex} ${ey+1.8} ${wx} ${wy+1.5}" stroke="${shadowCol}" stroke-width="${w+2}"/>
+  <path d="M${sx} ${sy}Q${ex} ${ey} ${wx} ${wy}" stroke="${midCol}" stroke-width="${w}"/>
+  <path d="M${sx} ${sy-2}Q${ex} ${ey-2.2} ${wx} ${wy-2}" stroke="${hiCol}" stroke-width="${(w*.4).toFixed(1)}" opacity=".72"/>
+ </g>`;
+}
+function hand3D(wx,wy,angle,palmFill,shadowCol,cuffCol){
+ return `<g transform="translate(${wx} ${wy}) rotate(${angle})">
+  ${cuffCol?`<rect x="-6" y="${-8.5}" width="7" height="17" rx="3.5" fill="${cuffCol}" stroke="${shadowCol}" stroke-width="1"/>`:''}
+  <path d="M-1 -7.5C6 -8 13 -6 15 -2C16.5 1 15.5 6 12 7.5C7 9 -1 8 -2 5Z" fill="${palmFill}" stroke="${shadowCol}" stroke-width="1.1"/>
+  <path d="M1 -6.5C3 -11 8 -11 9 -7.5" fill="${palmFill}" stroke="${shadowCol}" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M8 -3.5h5.5M8.5 0h6M8 3.5h5" stroke="${shadowCol}" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="5" cy="-2.5" rx="4.5" ry="2.2" fill="#fff" opacity=".32"/>
+ </g>`;
+}
+function legs3D(cx,topY,botY,gap,w,pantDark,pantMid,pantHi,shoeFill){
+ const lx=cx-gap,rx=cx+gap,h=botY-topY;
+ return `<g>
+  <!-- Connected Pelvis / Hip block under coat -->
+  <rect x="${lx-w*.55}" y="${topY-6}" width="${gap*2+w*1.1}" height="18" rx="6" fill="${pantDark}"/>
+  <!-- Left & Right Continuous Trouser Legs -->
+  <rect x="${lx-w/2}" y="${topY}" width="${w}" height="${h}" rx="${w*.42}" fill="${pantMid}" stroke="${pantDark}" stroke-width="1.2"/>
+  <rect x="${lx-w*.18}" y="${topY+4}" width="${w*.32}" height="${h-8}" rx="${w*.16}" fill="${pantHi}" opacity=".45"/>
+  <rect x="${rx-w/2}" y="${topY}" width="${w}" height="${h}" rx="${w*.42}" fill="${pantMid}" stroke="${pantDark}" stroke-width="1.2"/>
+  <rect x="${rx-w*.18}" y="${topY+4}" width="${w*.32}" height="${h-8}" rx="${w*.16}" fill="${pantHi}" opacity=".45"/>
+  <!-- Connected Shoes & Trouser Cuffs -->
+  <path d="M${lx-w*.65} ${botY+1}c0-5 5-8 13-8s15 3 16 8c1 4-3 6-15 6s-14-2-14-6Z" fill="${shoeFill}"/>
+  <ellipse cx="${lx+2}" cy="${botY-1}" rx="6" ry="2.2" fill="#fff" opacity=".22"/>
+  <rect x="${lx-w*.56}" y="${botY-6}" width="${w*1.12}" height="5.5" rx="2.5" fill="${pantDark}"/>
+  <path d="M${rx-w*.55} ${botY+1}c0-5 5-8 13-8s15 3 16 8c1 4-3 6-15 6s-14-2-14-6Z" fill="${shoeFill}"/>
+  <ellipse cx="${rx+3}" cy="${botY-1}" rx="6" ry="2.2" fill="#fff" opacity=".22"/>
+  <rect x="${rx-w*.56}" y="${botY-6}" width="${w*1.12}" height="5.5" rx="2.5" fill="${pantDark}"/>
+ </g>`;
+}
+function nose3D(cx,cy,skinDark){
+ return `<g>
+  <path d="M${cx} ${cy-7}L${cx-1.5} ${cy+1}Q${cx} ${cy+4.5} ${cx+4.5} ${cy+1.5}" fill="none" stroke="${skinDark}" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="${cx+1}" cy="${cy+.5}" rx="3.2" ry="2.4" fill="#fff" opacity=".32"/>
+ </g>`;
+}
+
+function outcomeArt(level,p,isPatFemale,skin,ph){
+ const url=n=>`url(#${p}${n})`,sDark=shade(skin,-32),sMid=skin,sHi=shade(skin,30);
+ return `<g class="recovered-patient" data-actor="patient">
   <g class="sit-up-motion">
-   <rect x="282" y="302" width="24" height="22" rx="10" fill="${skin}" stroke="${INK}" stroke-width="2.5"/>
-   <path d="M266 318q28-14 56 0l14 64h-82Z" fill="#f7faee" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
-   <path d="M282 316l12 16 12-16m-12 16v42" fill="none" stroke="#8cb6a5" stroke-width="2.2" stroke-linecap="round"/>
-   <path d="M268 328q-16 14-12 38" fill="none" stroke="${skin}" stroke-width="14" stroke-linecap="round"/>
-   <path d="M268 328q-16 14-12 38" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" opacity=".2"/>
-   <path d="M322 327q24 6 34-28" fill="none" stroke="${skin}" stroke-width="15" stroke-linecap="round"/>
-   <path d="M316 320l14 6-4 17-14-6Z" fill="#e2efe4" stroke="${INK}" stroke-width="2.3" stroke-linejoin="round"/>
-   <path d="M264 321l-12 8 3 16 13-5Z" fill="#e2efe4" stroke="${INK}" stroke-width="2.3" stroke-linejoin="round"/>
-   <ellipse cx="294" cy="276" rx="35" ry="36" fill="${skin}" stroke="${INK}" stroke-width="2.8"/>
-   <ellipse cx="258" cy="279" rx="6" ry="8.5" fill="${skin}" stroke="${INK}" stroke-width="2.4"/>
-   <ellipse cx="330" cy="279" rx="6" ry="8.5" fill="${skin}" stroke="${INK}" stroke-width="2.4"/>
-   <path d="M259 272q-5-36 33-38 38-2 40 37l-11-9-6-11q-22 16-53 6Z" fill="${hair}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
-   <path d="M276 247q16-7 32 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
-   <circle cx="280" cy="276" r="6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="308" cy="276" r="6" fill="#fff" stroke="${INK}" stroke-width="2"/>
-   <circle cx="281" cy="276" r="3.2" fill="${INK}"/><circle cx="309" cy="276" r="3.2" fill="${INK}"/>
-   <circle cx="282.5" cy="274" r="1.4" fill="#fff"/><circle cx="310.5" cy="274" r="1.4" fill="#fff"/>
-   <path d="M273 265q7-5 14 0m15 0q7-5 14 0" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-   <ellipse cx="269" cy="288" rx="7" ry="3.8" fill="#f08f90" opacity=".6"/><ellipse cx="319" cy="288" rx="7" ry="3.8" fill="#f08f90" opacity=".6"/>
-   <path d="M282 292q12 15 24 0Z" fill="#d95f66" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
-   <path d="M285 293h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-   <g transform="translate(358 286)"><g class="thumb-motion"><path d="M-9 10V-7q0-5 6-5h3v-15q0-6 5-6t5 7v14h9q6 0 5 7l-4 19q-1 6-7 6H-2q-7 0-7-10Z" fill="${skin}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M7-2h12M7 5h11M6 12h10" stroke="${INK}" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/></g></g>
+   <!-- Left resting arm (continuous one-piece) -->
+   ${limb3D(232,276,216,298,224,320,13,sDark,sMid,sHi)}
+   <!-- Connected Neck & Hospital Gown Torso sitting up -->
+   <path d="M243 240h20v26h-20Z" fill="${url('pSkin')}"/>
+   <ellipse cx="253" cy="245" rx="10" ry="4" fill="${sDark}" opacity=".22"/>
+   <path d="M222 264c18-11 44-11 62 0l10 60h-82Z" fill="${url('coat')}" stroke="#b8ccc4" stroke-width="1.3"/>
+   <path d="M241 260l12 17 12-17Z" fill="${url('pSkin')}"/>
+   <path d="M222 264l-12 14 8 11 10-8Zm62 0 12 14-8 11-10-8Z" fill="${url('coat')}" stroke="#b8ccc4" stroke-width="1.1"/>
+   <!-- Right raised arm giving thumbs-up (continuous one-piece from sleeve) -->
+   ${limb3D(284,274,306,292,324,258,13.5,sDark,sMid,sHi)}
+   <!-- 3D Thumbs-up Hand connected to wrist -->
+   <g transform="translate(326 254)"><g class="thumb-motion">
+    <rect x="-8" y="-6" width="16" height="18" rx="6.5" fill="${url('pSkin')}" stroke="${sDark}" stroke-width="1.1"/>
+    <path d="M-3 -5v-11c0-3.5 6-3.5 6 0v11Z" fill="${url('pSkin')}" stroke="${sDark}" stroke-width="1.1"/>
+    <path d="M4 -2h4.5M4 2.5h4.5M3.5 7h4" stroke="${sDark}" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+   </g></g>
+   <!-- 3D Volumetric Head connected to neck -->
+   <ellipse cx="219" cy="218" rx="5.5" ry="8" fill="${url('pSkin')}" stroke="${sDark}" stroke-width="1"/>
+   <ellipse cx="287" cy="218" rx="5.5" ry="8" fill="${url('pSkin')}" stroke="${sDark}" stroke-width="1"/>
+   <ellipse cx="253" cy="214" rx="34" ry="35" fill="${url('pSkin')}" stroke="${sDark}" stroke-width="1.1"/>
+   ${isPatFemale?`<circle cx="253" cy="174" r="15" fill="${url('pHair')}"/>`:''}
+   <path d="M219 210c-3-32 30-37 36-37 30 0 35 20 33 37-8-12-18-17-32-15-15 2-26 7-37 15Z" fill="${url('pHair')}"/>
+   <!-- Natural 3D Eyes, Sculpted Nose & Joyful Smile -->
+   <ellipse cx="239" cy="213" rx="7.5" ry="8" fill="${url('eye')}"/><ellipse cx="267" cy="213" rx="7.5" ry="8" fill="${url('eye')}"/>
+   <circle cx="240" cy="214" r="4.5" fill="#1d3b42"/><circle cx="268" cy="214" r="4.5" fill="#1d3b42"/>
+   <circle cx="240" cy="214" r="2.3" fill="#09191d"/><circle cx="268" cy="214" r="2.3" fill="#09191d"/>
+   <circle cx="241.5" cy="211.8" r="1.8" fill="#fff"/><circle cx="269.5" cy="211.8" r="1.8" fill="#fff"/>
+   <path d="M231 201q8-4 15 0m13 0q8-4 15 0" stroke="${ph}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+   <ellipse cx="228" cy="224" rx="6.5" ry="3.5" fill="#eb7d82" opacity=".42"/><ellipse cx="278" cy="224" rx="6.5" ry="3.5" fill="#eb7d82" opacity=".42"/>
+   ${nose3D(253,220,sDark)}
+   <path d="M242 229q11 13 22 0Z" fill="#c94a54"/><path d="M245 230h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
   </g>
-  <path d="M312 346q22-18 62-14l132 10q22 3 24 25l1 15q-80 12-215 0Z" fill="${blanket}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
-  <path d="M328 348q34-12 80-4m-66 25q72 6 138-1" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-  <g class="recovery-sparkles" fill="none" stroke="#f0b643" stroke-width="3" stroke-linecap="round"><path d="M366 232v12m-6-6h12M250 245l-7-6m92-12 6-8M384 268l9-3"/></g>
+  <!-- 3D Blanket over lap with folded sheet edge -->
+  <path d="M272 314C292 284 445 288 476 324C486 340 468 356 428 354L272 338Z" fill="${url('blanket')}"/>
+  <path d="M270 336c0-26 14-42 28-42l10 1c-14 2-26 18-26 42Z" fill="#f4faf7"/>
+  <path d="M306 315l134 17m-68-17-6 17" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
  </g>
- <g transform="translate(256 292)"><g class="patient-soul">
-  <g fill="#f6fcff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M-20 8C-34-12-56-12-60 0q-1 9 13 15-7 8 5 14 12 5 26-3Z"/><path d="M20 8C34-12 56-12 60 0q1 9-13 15 7 8-5 14-12 5-26-3Z"/></g>
-  <path d="M-24-10Q-35 14-29 44l12-10 11 12 13-12 13 11Q33 18 24-10Z" fill="#e7f7fc" stroke="${INK}" stroke-width="2.3" stroke-linejoin="round"/>
-  <ellipse cx="0" cy="-18" rx="26" ry="27" fill="#fafdff" stroke="${INK}" stroke-width="2.3"/>
-  <path d="M-25-24q-4-24 23-25 27-1 28 24l-8-7-4-6q-15 11-37 5Z" fill="${hair}" opacity=".45"/>
-  <path d="M-15-21l6 6m0-6-6 6M9-21l6 6m0-6-6 6" fill="none" stroke="#5c7e98" stroke-width="2.4" stroke-linecap="round"/>
-  <ellipse cx="0" cy="-7" rx="4" ry="5" fill="#9bc0d3" stroke="#5c7e98" stroke-width="1.6"/>
-  <ellipse cx="-16" cy="-10" rx="5" ry="2.5" fill="#f0a8be" opacity=".7"/><ellipse cx="16" cy="-10" rx="5" ry="2.5" fill="#f0a8be" opacity=".7"/>
-  <ellipse cx="0" cy="-60" rx="28" ry="8" fill="none" stroke="#ffe57f" stroke-width="8" opacity=".4"/>
-  <ellipse cx="0" cy="-60" rx="25" ry="6.5" fill="none" stroke="#e9b43b" stroke-width="3.5"/>
-  <path d="M-42-40v8m-4-4h8M41-12v8m-4-4h8" fill="none" stroke="#e5c252" stroke-width="2.2" stroke-linecap="round"/>
+ <!-- 3D Pearlescent Angel Soul on Fail -->
+ <g transform="translate(238 258)"><g class="patient-soul">
+  <path d="M-18 6C-34-14-56-12-60 2c-1 9 12 15 12 15-7 8 5 14 14 12 9-1 18-8 16-23ZM18 6C34-14 56-12 60 2c1 9-12 15-12 15 7 8-5 14-14 12-9-1-18-8-16-23Z" fill="${url('coat')}" opacity=".92"/>
+  <path d="M-23-10Q-34 16-28 44l12-10 10 12 12-12 13 11Q32 18 23-10Z" fill="${url('eye')}" opacity=".9"/>
+  <ellipse cx="0" cy="-18" rx="25" ry="26" fill="${url('eye')}"/>
+  <path d="M-24-24q-4-23 23-24 27-1 27 23-8-9-19-9-15 0-31 10Z" fill="${url('pHair')}" opacity=".5"/>
+  <path d="M-14-21l6 6m0-6-6 6M8-21l6 6m0-6-6 6" fill="none" stroke="#4d738a" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-6" rx="4" ry="5" fill="#7aa6bf"/>
+  <ellipse cx="0" cy="-54" rx="25" ry="6.5" fill="none" stroke="#ffd859" stroke-width="5"/>
+  <ellipse cx="0" cy="-54" rx="25" ry="6.5" fill="none" stroke="#fff6c2" stroke-width="1.8"/>
  </g></g>`;
 }
 
-function virusArt(color,variant){
- const v=variant%3;
- let spikes='';
- for(let k=0;k<8;k++){
-  const a=k*Math.PI*2/8,x=Math.cos(a),y=Math.sin(a);
-  spikes+=`<path d="M${(x*20).toFixed(1)} ${(y*20).toFixed(1)}L${(x*29).toFixed(1)} ${(y*29).toFixed(1)}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${(x*20).toFixed(1)} ${(y*20).toFixed(1)}L${(x*29).toFixed(1)} ${(y*29).toFixed(1)}" stroke="${color}" stroke-width="3.8" stroke-linecap="round"/><circle cx="${(x*31).toFixed(1)}" cy="${(y*31).toFixed(1)}" r="4.2" fill="${color}" stroke="${INK}" stroke-width="2"/>`;
- }
- const horns=v===0?`<path d="m-13-19-3-12 10 8m19-7-9 7 10 3" fill="${color}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`:'';
- const face=v===0
-  ?`<circle cx="-8" cy="-2" r="6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="8" cy="-2" r="6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="-7" cy="-1" r="2.6" fill="${INK}"/><circle cx="7" cy="-1" r="2.6" fill="${INK}"/><path d="M-13-9l9 3m13-3-9 3" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 8q8 9 16 0Z" fill="#fff" stroke="${INK}" stroke-width="1.8"/><path d="M-4 8v5m4-5v5m4-5v4" stroke="${INK}" stroke-width="1.3"/>`
+function virusArt(p,idx,variant){
+ const grad=`url(#${p}v${idx})`,v=(idx+variant)%3;
+ const angles=[0,45,90,135,180,225,270,315];
+ let backSpikes='',frontSpikes='';
+ angles.forEach((deg,k)=>{
+  const a=deg*Math.PI/180,x=Math.cos(a),y=Math.sin(a);
+  const stalk=`<path d="M${(x*16).toFixed(1)} ${(y*16).toFixed(1)}L${(x*27).toFixed(1)} ${(y*27).toFixed(1)}" stroke="${grad}" stroke-width="5" stroke-linecap="round"/><circle cx="${(x*28.5).toFixed(1)}" cy="${(y*28.5).toFixed(1)}" r="4.5" fill="${grad}"/>`;
+  if(k%2===0)backSpikes+=stalk;else frontSpikes+=stalk;
+ });
+ const mouth=v===0
+  ?`<path d="M-6 8q6 6 12 0" fill="none" stroke="#3a1929" stroke-width="2.2" stroke-linecap="round"/><path d="M-4 9v3.5m8-3.5v3.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`
   :v===1
-  ?`<path d="M-13-3q4-5 8 0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="-2" r="6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="8" cy="-1" r="2.6" fill="${INK}"/><path d="M-7 8q7 6 14 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M1 10q2 10 7 6t-1-8Z" fill="#ff7d95" stroke="${INK}" stroke-width="1.6"/>`
-  :`<circle cx="-8" cy="-2" r="6.5" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="8" cy="-2" r="5.5" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="-9" cy="-1" r="2.6" fill="${INK}"/><circle cx="9" cy="-2" r="2.3" fill="${INK}"/><ellipse cx="0" cy="10" rx="6" ry="5" fill="#5e3d62" stroke="${INK}" stroke-width="1.8"/><rect x="-3" y="6" width="5" height="4" rx="1" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
- return `<g class="virus-bob">${horns}${spikes}<circle r="23" fill="${color}" stroke="${INK}" stroke-width="2.6"/><path d="M-15 11a20 20 0 0 0 31 2" fill="none" stroke="${INK}" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/><ellipse cx="-7" cy="-10" rx="9" ry="5" fill="#fff" opacity=".32" transform="rotate(-22 -7 -10)"/>${face}<circle cx="-15" cy="7" r="3.5" fill="#ff9bb2" opacity=".65"/><circle cx="15" cy="7" r="3.5" fill="#ff9bb2" opacity=".65"/></g>`;
+  ?`<ellipse cx="0" cy="9" rx="3.8" ry="4.2" fill="#173d38"/><circle cx="1" cy="8" r="1.2" fill="#ff8da1"/>`
+  :`<path d="M-7 8q7 7 14 0Z" fill="#2c1942"/><path d="M-3 8.5h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+ const brows=v===0
+  ?`<path d="M-13-8l7 2.5m19-2.5-7 2.5" stroke="#3a1929" stroke-width="2" stroke-linecap="round"/>`
+  :v===2
+  ?`<path d="M-12-9q5-3 9 1m6 0q4-4 9-1" fill="none" stroke="#2c1942" stroke-width="2" stroke-linecap="round"/>`
+  :'';
+ return `<g class="virus-bob">
+  <ellipse cx="2" cy="36" rx="16" ry="4.5" fill="#1b3e38" opacity=".16"/>
+  ${backSpikes}
+  <circle r="21" fill="${grad}"/>
+  ${frontSpikes}
+  <ellipse cx="-6.5" cy="-1" rx="5.6" ry="6.6" fill="url(#${p}eye)"/><ellipse cx="6.5" cy="-1" rx="5.6" ry="6.6" fill="url(#${p}eye)"/>
+  <circle cx="-5.8" cy="-0.5" r="3" fill="#16282e"/><circle cx="5.8" cy="-0.5" r="3" fill="#16282e"/>
+  <circle cx="-4.6" cy="-2.2" r="1.3" fill="#fff"/><circle cx="7" cy="-2.2" r="1.3" fill="#fff"/>
+  ${brows}${mouth}
+ </g>`;
 }
 
 function drawScene(level,home=false){
  const j=level.id-1,p=`er${level.id}${home?'h':'p'}`,url=n=>`url(#${p}${n})`;
- const skins=['#f6cbb0','#dfb08c','#f7d5b9','#cf9778','#f3c6a3','#ddb492','#f8d9be','#c28969','#f2bf9f','#e4bc9c'];
- const hair=['#3b3134','#4b362f','#59423a','#2a313e','#614338','#4f333b','#3d3835','#36323e','#6d463a','#383d47'];
- const skin=skins[j],patientSkin=skins[(j+3)%skins.length],h=hair[j],ph=hair[(j+4)%hair.length],ac=level.accent;
- const hairTop=j%3===0
-  ?`<path d="M68 214q-4-38 38-42 39-3 41 37l-12-9-6-11q-25 16-54 6Z" fill="${h}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`
-  :j%3===1
-  ?`<path d="M68 212q-2-36 38-38 41-2 41 36l-13-8q-26 9-47-6l-8 16Z" fill="${h}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`
-  :`<path d="M67 216q-7-36 35-42 42-4 45 36l-13-11q-24 18-56 4Z" fill="${h}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 183q16-5 29 3" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="3" stroke-linecap="round"/>`;
- const glasses=j%2===1?`<circle cx="93" cy="215" r="10.5" fill="#e9fbff" fill-opacity=".28" stroke="${INK}" stroke-width="2.2"/><circle cx="121" cy="215" r="10.5" fill="#e9fbff" fill-opacity=".28" stroke="${INK}" stroke-width="2.2"/><path d="M103.5 215h7" stroke="${INK}" stroke-width="2.2"/>`:'';
+ const skins=['#f0c1a3','#e2ab87','#f3c9ae','#ce9676','#eebc9c','#dba887','#f4cdb3','#c48a6a','#ecb798','#e2b493'];
+ const hairs=['#3b241e','#2b2320','#4d2e24','#232832','#573528','#3f262c','#332824','#2c2630','#613a2c','#2f343d'];
+ const skin=skins[j],patientSkin=skins[(j+3)%skins.length],nurseSkin='#f1c4a7';
+ const dDark=shade(skin,-30),pDark=shade(patientSkin,-30),nDark=shade(nurseSkin,-30);
+ const h=hairs[j],ph=hairs[(j+4)%hairs.length],nh=hairs[(j+2)%hairs.length],ac=level.accent;
+ const isDocFemale=DOC_FEMALE[j],isPatFemale=PAT_FEMALE[j];
+ const vColors=['#df6a86','#4da59b','#9a73cf'];
  const mask=['oxygen','bag','nebulizer','ventilator'].includes(level.action);
  const iv=['catheter','drip'].includes(level.action);
 
- // Patient expression when sick
- const sickEyes=j%2===0
-  ?`<path d="M233 292l8 4-8 4m29-8-8 4 8 4" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`
-  :`<path d="M233 295q4-4 8 0m13 0q4-4 8 0" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><circle cx="237" cy="298" r="2.2" fill="${INK}"/><circle cx="258" cy="298" r="2.2" fill="${INK}"/>`;
- const sickMouth=mask?'':`<path d="M241 312q4 3 8 0t8 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(247 313) rotate(18)"><rect x="0" y="-2.5" width="24" height="5" rx="2.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="23" cy="0" r="3.2" fill="#ea6666" stroke="${INK}" stroke-width="1.4"/><path d="M5 0h15" stroke="#ea6666" stroke-width="1.5"/></g>`;
+ // 3D Diverse Doctor Hairstyles & Accessories (wrapped snugly around skull)
+ const docHairBack=isDocFemale
+  ?(j===2?`<circle cx="114" cy="136" r="14" fill="${url('dHair')}"/><circle cx="178" cy="136" r="14" fill="${url('dHair')}"/>`
+   :j===4?`<path d="M166 126c20-4 30 16 24 38-5 12-14 12-20 4Z" fill="${url('dHair')}"/>`
+   :j===8?`<path d="M108 176c-6 18-4 38 8 44h60c12-6 14-26 8-44Z" fill="${url('dHair')}"/>`
+   :`<ellipse cx="146" cy="124" rx="20" ry="14" fill="${url('dHair')}"/>`)
+  :'';
+ const docHairFront=isDocFemale
+  ?`<path d="M109 178c-4-31 13-50 37-50s41 19 37 50c-3-16-10-25-21-28-13 7-31 9-42 2-5 6-8 15-11 26Z" fill="${url('dHair')}"/>`
+  :`<path d="M110 173c-3-29 13-47 36-47s39 18 36 47c-5-15-15-22-34-21-17 1-29 6-38 21Z" fill="${url('dHair')}"/>`;
+ const docGlasses=[1,4,7,9].includes(j)
+  ?`<g fill="#e8fbff" fill-opacity=".2" stroke="#2c4850" stroke-width="1.9"><circle cx="131" cy="176" r="11"/><circle cx="161" cy="176" r="11"/><path d="M142 176h8M110 174l10 2m52 0 10-2"/></g>`
+  :j===5?`<circle cx="146" cy="142" r="7.5" fill="${url('metal')}" stroke="#5a7772" stroke-width="1.4"/><circle cx="146" cy="142" r="2.6" fill="#fff"/>`:'';
+ const docMustache=j===3?`<path d="M136 194c4-2.5 8-1.5 10 1 2-2.5 6-3.5 10-1 2.5 1.8 1.5 4.2-2 4.2-3.5 0-6-1.5-8-2.5-2 1-4.5 2.5-8 2.5-3.5 0-4.5-2.4-2-4.2Z" fill="${url('dHair')}"/>`:'';
 
- // Airway mask (snug on patient nose/mouth, clear of eyes)
- const airway=mask?`<g><ellipse cx="248" cy="311" rx="16" ry="12" fill="#8adbe0" fill-opacity=".8" stroke="${INK}" stroke-width="2.3"/><path d="M233 305q-9-6-16 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/></g>`:'';
+ // 3D Patient Hair & Funny Sick Face (resting snugly on pillow at cx=218, cy=266)
+ const patHair=`<path d="M184 274c-7-24 9-46 34-46 24 0 38 16 36 38-9-13-22-17-40-15-15 2-24 10-30 23Z" fill="${url('pHair')}"/>${isPatFemale?`<ellipse cx="188" cy="250" rx="12" ry="11" fill="${url('pHair')}"/>`:''}`;
+ const patSickEyes=j%2===0
+  ?`<ellipse cx="207" cy="263" rx="6.8" ry="7.2" fill="${url('eye')}"/><ellipse cx="231" cy="266" rx="6.8" ry="7.2" fill="${url('eye')}"/><circle cx="208" cy="264" r="3.8" fill="#23383e"/><circle cx="232" cy="267" r="3.8" fill="#23383e"/><circle cx="209.2" cy="262.2" r="1.4" fill="#fff"/><circle cx="233.2" cy="265.2" r="1.4" fill="#fff"/><path d="M199 261c5-5 11-4 15 1Zm24 3c5-5 11-4 15 1Z" fill="${url('pSkin')}"/><path d="M200 262h14m10 3h14" stroke="${pDark}" stroke-width="1.4" stroke-linecap="round"/>`
+  :`<ellipse cx="207" cy="263" rx="6.8" ry="7.2" fill="${url('eye')}"/><ellipse cx="231" cy="266" rx="6.8" ry="7.2" fill="${url('eye')}"/><path d="M204 263a2.8 2.8 0 1 1 5.6 0 1.6 1.6 0 1 1-3.2 0m21.6 3a2.8 2.8 0 1 1 5.6 0 1.6 1.6 0 1 1-3.2 0" fill="none" stroke="#23383e" stroke-width="1.7" stroke-linecap="round"/>`;
+ const patThermometer=mask?'':`<g transform="translate(222 281) rotate(12)"><rect x="0" y="-2.2" width="21" height="4.4" rx="2.2" fill="#f5fbfd" stroke="#8aaab5" stroke-width="1"/><circle cx="20" cy="0" r="3.2" fill="#ea5459"/><path d="M4 0h13" stroke="#ea5459" stroke-width="1.5" stroke-linecap="round"/></g>`;
+ const lazyBread=level.id===10?`<g class="virus-bob"><ellipse cx="256" cy="226" rx="18" ry="11.5" fill="#f3c56b" stroke="#c88d32" stroke-width="1.8"/><ellipse cx="256" cy="226" rx="5.5" ry="3.5" fill="#fff9ea"/><circle cx="247" cy="222" r="1.2" fill="#fff"/><circle cx="263" cy="224" r="1.2" fill="#fff"/><circle cx="253" cy="232" r="1.2" fill="#fff"/></g>`:'';
 
- // Procedure props cleanly separated from faces
+ // 3D Procedure Equipment
+ const airway=mask?`<g><ellipse cx="220" cy="278" rx="14" ry="10.5" fill="${url('glove')}" stroke="#5ca8a0" stroke-width="1.2" opacity=".94"/><ellipse cx="217" cy="275" rx="6.5" ry="3.5" fill="#fff" opacity=".35"/></g>`:'';
  let procedure='';
  if(iv){
   procedure+=`<g>
-   <path d="M438 192v256" stroke="${INK}" stroke-width="7.5" stroke-linecap="round"/>
-   <path d="M438 192v256" stroke="#b6d0cb" stroke-width="3.5" stroke-linecap="round"/>
-   <path d="M416 196h44m-22-4v-12q0-9 10-9" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
-   <path d="M414 448h48" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
-   <rect x="418" y="204" width="40" height="58" rx="10" fill="#e9fff8" stroke="${INK}" stroke-width="2.4"/>
-   <path d="M422 228h32v22q0 8-8 8h-16q-8 0-8-8Z" fill="#6ad0b5" opacity=".75"/>
-   <path d="M426 218h8m-8 8h6m-6 8h8" stroke="${INK}" stroke-opacity=".3" stroke-width="1.8" stroke-linecap="round"/>
-   <path d="M438 262v46q0 14-16 16l-76 11q-15 3-17 16" fill="none" stroke="#68bfa9" stroke-width="4" stroke-linecap="round"/>
-   <circle cx="438" cy="272" r="3" class="drop" fill="#239e82"/><circle cx="438" cy="272" r="3" class="drop d2" fill="#239e82"/>
-   ${level.action==='drip'?`<rect x="418" y="278" width="40" height="44" rx="8" fill="#f7fcf7" stroke="${INK}" stroke-width="2.3"/><rect x="424" y="285" width="28" height="17" rx="4" fill="#32646b" stroke="${INK}" stroke-width="1.5"/><path d="M427 294h5l3-4 3 6 4-3h5" fill="none" stroke="#9bf0cf" stroke-width="1.6" stroke-linecap="round"/><circle cx="438" cy="312" r="4" fill="${ac}" stroke="${INK}" stroke-width="1.5"/>`:''}
+   <path d="M454 148v256" stroke="${url('metal')}" stroke-width="6" stroke-linecap="round"/>
+   <path d="M434 152h40m-20-4v-10q0-8 9-8" fill="none" stroke="${url('metal')}" stroke-width="3.5" stroke-linecap="round"/>
+   <rect x="436" y="160" width="36" height="52" rx="10" fill="#e6fbf6" stroke="#9ad0c3" stroke-width="2"/>
+   <path d="M439 182h30v20q0 7-7 7h-16q-7 0-7-7Z" fill="${url('scrub')}" opacity=".8"/>
+   <path d="M454 214v48q0 16-18 19l-124 26" fill="none" stroke="#6cc4b0" stroke-width="3.2" stroke-linecap="round"/>
+   <circle cx="454" cy="224" r="3.2" class="drop" fill="${ac}"/><circle cx="454" cy="224" r="3.2" class="drop d2" fill="${ac}"/>
+   ${level.action==='drip'?`<rect x="436" y="232" width="36" height="40" rx="8" fill="${url('coat')}" stroke="#9cbab2" stroke-width="1.8"/><rect x="442" y="239" width="24" height="15" rx="3" fill="#173a42"/><path d="M445 247h4l3-4 3 6 3-3h4" fill="none" stroke="#8cf4d2" stroke-width="1.5" stroke-linecap="round"/>`:''}
   </g>`;
  }
  if(level.action==='oxygen'){
   procedure+=`<g>
-   <rect x="174" y="256" width="24" height="180" rx="11" fill="#7ecac4" stroke="${INK}" stroke-width="2.6"/>
-   <path d="M180 274v144" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
-   <rect x="180" y="244" width="12" height="13" rx="3" fill="#b4cac6" stroke="${INK}" stroke-width="2.2"/>
-   <circle cx="186" cy="236" r="8" fill="#fff" stroke="${INK}" stroke-width="2.2"/>
-   <path d="M186 236l4-4" stroke="#e45e5e" stroke-width="2" stroke-linecap="round"/>
-   <path d="M192 250c12 0 18 65 44 65" fill="none" stroke="#62b9c2" stroke-width="4.5" stroke-linecap="round"/>
+   <rect x="192" y="242" width="22" height="130" rx="11" fill="${url('glove')}"/>
+   <circle cx="203" cy="232" r="7" fill="${url('coat')}" stroke="#7aa39b" stroke-width="2"/>
+   <path d="M208 238c10 0 12 28 14 36" fill="none" stroke="#64bdb6" stroke-width="3.8" stroke-linecap="round"/>
   </g>`;
  }
  if(level.action==='aed'){
   procedure+=`<g>
-   <rect x="148" y="388" width="84" height="66" rx="11" fill="#f5fbf4" stroke="${INK}" stroke-width="2.6"/>
-   <rect x="157" y="397" width="44" height="30" rx="5" fill="#2d5760" stroke="${INK}" stroke-width="1.8"/>
-   <path d="m182 401-9 11h7l-4 10 13-13h-8l4-8" fill="#ffe169"/>
-   <circle cx="215" cy="412" r="8" fill="#ef8e63" stroke="${INK}" stroke-width="1.8"/>
-   <path d="M158 438h64" stroke="#b9cfc3" stroke-width="4" stroke-linecap="round"/>
-   <circle cx="164" cy="458" r="6" fill="#5e7975" stroke="${INK}" stroke-width="2"/><circle cx="216" cy="458" r="6" fill="#5e7975" stroke="${INK}" stroke-width="2"/>
-   <path d="M230 398c35-4 40-36 74-64" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+   <path d="M510 264l24-8 26 9-24 9Z" fill="#e9f4ef"/><path d="M510 264v22l26 9v-22Z" fill="#cadcd5"/><path d="M536 273v22l24-9v-22Z" fill="#acc4bc"/>
+   <rect x="516" y="250" width="28" height="20" rx="4" fill="#163840"/><path d="m531 253-6 7h5l-3 7 9-9h-5l3-5" fill="#ffe05d"/>
+   <path d="M512 276c-55 12-120 14-215 18" fill="none" stroke="#537d76" stroke-width="3" stroke-linecap="round"/>
   </g>`;
  }
- if(level.action==='nebulizer'){
+ if(['ventilator','ultrasound','nebulizer'].includes(level.action)){
   procedure+=`<g>
-   <rect x="150" y="396" width="76" height="56" rx="11" fill="#f5fbf7" stroke="${INK}" stroke-width="2.6"/>
-   <rect x="160" y="405" width="38" height="22" rx="5" fill="#3b6b73" stroke="${INK}" stroke-width="1.6"/>
-   <circle cx="211" cy="416" r="7" fill="${ac}" stroke="${INK}" stroke-width="1.8"/>
-   <path d="M160 438h54" stroke="#c3d7ce" stroke-width="3.5" stroke-linecap="round"/>
-   <path d="M188 396c4-35 28-64 52-78" fill="none" stroke="#8ad3d1" stroke-width="4.5" stroke-linecap="round"/>
-  </g>`;
- }
- if(['ventilator','ultrasound'].includes(level.action)){
-  procedure+=`<g>
-   <rect x="424" y="362" width="96" height="86" rx="12" fill="#f4fbf6" stroke="${INK}" stroke-width="2.6"/>
-   <rect x="434" y="372" width="76" height="36" rx="6" fill="#2f565f" stroke="${INK}" stroke-width="1.8"/>
-   <path d="M440 393h10l4-7 5 12 5-17 6 11h9l4-5 4 5h17" fill="none" stroke="#9bf2d8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-   <rect x="436" y="418" width="44" height="6" rx="3" fill="#c1d7cd"/><rect x="436" y="429" width="34" height="5" rx="2.5" fill="#d3e4da"/>
-   <circle cx="497" cy="424" r="8" fill="${ac}" stroke="${INK}" stroke-width="1.8"/>
-   <circle cx="438" cy="454" r="6" fill="#5e7975" stroke="${INK}" stroke-width="2"/><circle cx="505" cy="454" r="6" fill="#5e7975" stroke="${INK}" stroke-width="2"/>
+   <path d="M512 228l44-12 32 12-44 12Z" fill="#eef6f2"/>
+   <path d="M512 228v42l32 13v-43Z" fill="#d3e3dc"/>
+   <path d="M544 240v43l44-13v-42Z" fill="#b4cac1"/>
+   <path d="M517 235l22 9v24l-22-9Z" fill="#112f37"/>
+   <path d="M520 247h5l3-5 3 9 4-11 3 7h5" fill="none" stroke="#8cf6d7" stroke-width="1.8" stroke-linecap="round"/>
   </g>`;
  }
 
- // On-patient treatment overlay
  const treatment=iv
-  ?`<g><rect x="314" y="343" width="24" height="13" rx="4" fill="#ffe0c8" stroke="${INK}" stroke-width="1.8" transform="rotate(8 326 350)"/><circle cx="326" cy="349" r="3.5" fill="#7cd8c4" stroke="${INK}" stroke-width="1.4"/></g>`
+  ?`<g><rect x="292" y="304" width="18" height="10" rx="3.5" fill="#fad2b8" stroke="${pDark}" stroke-width=".8" transform="rotate(6 301 309)"/><circle cx="301" cy="309" r="3.2" fill="${url('glove')}"/></g>`
   :level.action==='aed'
-  ?`<g><rect x="294" y="317" width="22" height="17" rx="5" fill="#fff7c2" stroke="${INK}" stroke-width="2" transform="rotate(8 305 325)"/><rect x="320" y="330" width="22" height="16" rx="5" fill="#fff7c2" stroke="${INK}" stroke-width="2"/><circle cx="315" cy="328" r="28" fill="none" stroke="#f2be3d" stroke-width="3" stroke-dasharray="6 5" class="charge-ring"/><path d="m313 295-6 9h5l-3 8 9-10h-5l3-7" fill="#ffd94a" stroke="${INK}" stroke-width="1.2" class="zap-spark"/></g>`
+  ?`<g><rect x="272" y="284" width="19" height="14" rx="4" fill="#fff8c4" stroke="#d4be5c" stroke-width="1.5" transform="rotate(8 281 291)"/><rect x="294" y="296" width="19" height="14" rx="4" fill="#fff8c4" stroke="#d4be5c" stroke-width="1.5"/><circle cx="290" cy="294" r="24" fill="none" stroke="#f4c43e" stroke-width="2.6" stroke-dasharray="5 5" class="charge-ring"/><path d="m290 266-6 9h5l-3 8 9-10h-5l3-7" fill="#ffe055" class="zap-spark"/></g>`
   :level.action==='ecg'
-  ?`<g><circle cx="299" cy="322" r="6.5" fill="#ffd86b" stroke="${INK}" stroke-width="1.8"/><circle cx="319" cy="318" r="6.5" fill="#7be0b8" stroke="${INK}" stroke-width="1.8"/><circle cx="311" cy="336" r="6.5" fill="#89bfff" stroke="${INK}" stroke-width="1.8"/><path d="M299 322C356 280 404 248 446 186M319 318C368 282 414 246 452 186M311 336C370 298 422 250 458 186" fill="none" stroke="#5b9c89" stroke-width="2" opacity=".75"/></g>`
+  ?`<g><circle cx="274" cy="288" r="5" fill="#ffd966"/><circle cx="292" cy="285" r="5" fill="#6ae2b3"/><circle cx="284" cy="300" r="5" fill="#7ebaff"/><path d="M274 288C350 245 430 215 510 175M292 285C365 245 440 215 516 175M284 300C365 262 445 222 522 175" fill="none" stroke="#6aa596" stroke-width="1.8" opacity=".75"/></g>`
   :level.action==='ultrasound'
-  ?`<g><ellipse cx="332" cy="333" rx="22" ry="8" fill="${ac}" opacity=".25"/><path d="M342 332C385 332 405 358 430 385" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><g class="scan-sweep"><rect x="321" y="313" width="20" height="20" rx="6" fill="#f3fcf7" stroke="${INK}" stroke-width="2.2"/><path d="M323 329h16" stroke="#537282" stroke-width="3.5" stroke-linecap="round"/></g></g>`
+  ?`<g><ellipse cx="305" cy="298" rx="20" ry="7" fill="${ac}" opacity=".3"/><path d="M312 294C380 280 450 265 515 255" fill="none" stroke="#5d828a" stroke-width="3.5" stroke-linecap="round"/><g class="scan-sweep"><rect x="295" y="278" width="18" height="19" rx="6" fill="${url('coat')}" stroke="#8aa39b" stroke-width="1.2"/><path d="M297 294h14" stroke="#3c626e" stroke-width="3.5" stroke-linecap="round"/></g></g>`
   :level.action==='cpr'
-  ?`<g class="cpr-impact" stroke="#f0b643" stroke-width="2.6" stroke-linecap="round"><path d="M292 302l-8-7m44 7 8-7m-22-5v-9"/></g>`
+  ?`<g class="cpr-impact" stroke="#f3ba44" stroke-width="2.6" stroke-linecap="round"><path d="M268 272l-8-7m42 7 8-7m-21-5v-9"/></g>`
   :'';
 
- const mist=level.action==='nebulizer'?`<g fill="#ffffff" stroke="#a6dad8" stroke-width="1.5"><circle class="mist" cx="242" cy="296" r="10"/><circle class="mist m2" cx="246" cy="292" r="8"/><circle class="mist m3" cx="238" cy="299" r="9"/></g>`:'';
- const bag=level.action==='bag'?`<g><path d="M254 320c6 8 12 10 19 10" stroke="#75c6bf" stroke-width="7" stroke-linecap="round" fill="none"/><g class="bag-shape"><ellipse cx="298" cy="332" rx="26" ry="15" fill="#7fd3c5" stroke="${INK}" stroke-width="2.4"/><path d="M284 320q14 12 28 0M283 343q15-10 30 0" stroke="${INK}" stroke-opacity=".35" stroke-width="1.8" fill="none"/></g></g>`:'';
- const air=level.action==='ventilator'?`<g><path d="M442 365C410 318 345 292 263 313" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M442 365C410 318 345 292 263 313" fill="none" stroke="#85d7cf" stroke-width="5.5" stroke-linecap="round"/><path d="M442 365C410 318 345 292 263 313" fill="none" stroke="#e9fff9" stroke-width="2.5" stroke-dasharray="5 7"/></g>`:'';
+ const mist=level.action==='nebulizer'?`<g><path d="M226 280C290 306 430 292 515 260" fill="none" stroke="#85d2cc" stroke-width="3.8" stroke-linecap="round"/><circle class="mist" cx="218" cy="262" r="9" fill="${url('coat')}" opacity=".85"/><circle class="mist m2" cx="224" cy="256" r="7.5" fill="${url('coat')}" opacity=".8"/><circle class="mist m3" cx="212" cy="266" r="8.5" fill="${url('coat')}" opacity=".8"/></g>`:'';
+ const bag=level.action==='bag'?`<g class="bag-shape"><ellipse cx="246" cy="280" rx="20" ry="12" fill="${url('glove')}" stroke="#579f97" stroke-width="1.2"/><ellipse cx="242" cy="276" rx="9" ry="4.5" fill="#fff" opacity=".32"/></g>`:'';
+ const air=level.action==='ventilator'?`<g><path d="M515 256C435 236 315 244 230 277" fill="none" stroke="#62b8b0" stroke-width="7.5" stroke-linecap="round"/><path d="M515 256C435 236 315 244 230 277" fill="none" stroke="#d5faf4" stroke-width="2.8" stroke-dasharray="4 6" stroke-linecap="round"/></g>`:'';
 
- // Doctor's bent arm targeting the treatment point without crossing patient face
- const armTarget=level.action==='cpr'?[308,322]
-  :level.action==='bag'?[295,332]
-  :mask?[240,326]
-  :iv?[318,348]
-  :level.action==='ultrasound'?[332,322]
-  :[296,326];
- const [ax,ay]=armTarget;
- const elbowX=176,elbowY=342;
- const handsMarkup=`<g class="doctor-hands">
-  <path d="M144 284Q${elbowX} ${elbowY} ${ax} ${ay}" fill="none" stroke="${INK}" stroke-width="24" stroke-linecap="round"/>
-  <path d="M144 284Q${elbowX} ${elbowY} ${ax} ${ay}" fill="none" stroke="#fffef6" stroke-width="18" stroke-linecap="round"/>
-  <ellipse cx="${ax+4}" cy="${ay+1}" rx="15" ry="9" fill="#82d4cb" stroke="${INK}" stroke-width="2.4" transform="rotate(10 ${ax+4} ${ay+1})"/>
-  ${level.action==='cpr'?`<path d="M74 294Q160 356 ${ax+4} ${ay-2}" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M74 294Q160 356 ${ax+4} ${ay-2}" fill="none" stroke="#f0f7f2" stroke-width="16" stroke-linecap="round"/><ellipse cx="${ax+6}" cy="${ay-3}" rx="14" ry="8.5" fill="#99e2d8" stroke="${INK}" stroke-width="2.4" transform="rotate(-6 ${ax+6} ${ay-3})"/>`:''}
+ // Seamless One-Piece Bent Doctor Arms (Back arm behind torso, Front arm rooted at front shoulder)
+ const target=level.action==='cpr'?[280,292]
+  :level.action==='bag'?[244,280]
+  :mask?[220,280]
+  :iv?[292,306]
+  :level.action==='ultrasound'?[298,288]
+  :[280,294];
+ const [tx,ty]=target;
+ const docBackArm=`<g class="doctor-hands">
+  ${limb3D(176,244,200,276,232,276,17,'#8ea69e','#d7e5e0','#ffffff')}
+  ${hand3D(234,276,-4,url('glove'),'#4c8c85','#c4d8d1')}
+ </g>`;
+ const docFrontArm=`<g class="doctor-hands">
+  ${limb3D(112,248,154,296,tx-4,ty,18,'#93aba3','#e8f2ee','#ffffff')}
+  <path d="M104 238c8 2 14 9 13 20" fill="none" stroke="#b2c6be" stroke-width="1.8" stroke-linecap="round"/>
+  ${hand3D(tx-2,ty,-8,url('glove'),'#4c8c85','#d2e2dc')}
  </g>`;
 
  return `<svg class="scene-svg procedure-${level.action}" viewBox="0 0 640 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="${p}wall" x2="0" y2="1"><stop stop-color="#f6fcf5"/><stop offset="1" stop-color="#dfefe7"/></linearGradient>
-  <linearGradient id="${p}floor" x2="0" y2="1"><stop stop-color="#d2e6dc"/><stop offset="1" stop-color="#edf5e4"/></linearGradient>
-  <linearGradient id="${p}blanket" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="${ac}" stop-opacity=".75"/><stop offset=".5" stop-color="${ac}"/><stop offset="1" stop-color="${ac}"/></linearGradient>
-  <linearGradient id="${p}coat" x2=".7" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#dcedea"/></linearGradient>
-  <linearGradient id="${p}bed" x2="0" y2="1"><stop stop-color="#fffef6"/><stop offset="1" stop-color="#d9e8e0"/></linearGradient>
-  <linearGradient id="${p}sky" x2="0" y2="1"><stop stop-color="#bbe7f0"/><stop offset="1" stop-color="#ebfaec"/></linearGradient>
-  <pattern id="${p}tiles" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0v64" fill="none" stroke="#cbe0d4" stroke-width="1"/></pattern>
+  <radialGradient id="${p}dSkin" fx="34%" fy="28%" cx="46%" cy="42%" r="65%"><stop offset="0%" stop-color="${shade(skin,24)}"/><stop offset="58%" stop-color="${skin}"/><stop offset="100%" stop-color="${shade(skin,-24)}"/></radialGradient>
+  <radialGradient id="${p}pSkin" fx="34%" fy="28%" cx="46%" cy="42%" r="65%"><stop offset="0%" stop-color="${shade(patientSkin,24)}"/><stop offset="58%" stop-color="${patientSkin}"/><stop offset="100%" stop-color="${shade(patientSkin,-24)}"/></radialGradient>
+  <radialGradient id="${p}nSkin" fx="34%" fy="28%" cx="46%" cy="42%" r="65%"><stop offset="0%" stop-color="${shade(nurseSkin,24)}"/><stop offset="58%" stop-color="${nurseSkin}"/><stop offset="100%" stop-color="${shade(nurseSkin,-24)}"/></radialGradient>
+  <radialGradient id="${p}dHair" fx="32%" fy="26%" cx="46%" cy="40%" r="68%"><stop offset="0%" stop-color="${shade(h,24)}"/><stop offset="58%" stop-color="${h}"/><stop offset="100%" stop-color="${shade(h,-32)}"/></radialGradient>
+  <radialGradient id="${p}pHair" fx="32%" fy="26%" cx="46%" cy="40%" r="68%"><stop offset="0%" stop-color="${shade(ph,24)}"/><stop offset="58%" stop-color="${ph}"/><stop offset="100%" stop-color="${shade(ph,-32)}"/></radialGradient>
+  <radialGradient id="${p}nHair" fx="32%" fy="26%" cx="46%" cy="40%" r="68%"><stop offset="0%" stop-color="${shade(nh,24)}"/><stop offset="58%" stop-color="${nh}"/><stop offset="100%" stop-color="${shade(nh,-32)}"/></radialGradient>
+  <radialGradient id="${p}scrub" fx="34%" fy="26%" cx="48%" cy="40%" r="68%"><stop offset="0%" stop-color="${shade(ac,26)}"/><stop offset="58%" stop-color="${ac}"/><stop offset="100%" stop-color="${shade(ac,-28)}"/></radialGradient>
+  <radialGradient id="${p}blanket" fx="35%" fy="25%" cx="48%" cy="38%" r="70%"><stop offset="0%" stop-color="${shade(ac,24)}"/><stop offset="58%" stop-color="${ac}"/><stop offset="100%" stop-color="${shade(ac,-30)}"/></radialGradient>
+  <radialGradient id="${p}glove" fx="32%" fy="28%" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#d2f8f2"/><stop offset="55%" stop-color="#82cbc3"/><stop offset="100%" stop-color="#4b8e87"/></radialGradient>
+  <radialGradient id="${p}eye" fx="32%" fy="28%" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="68%" stop-color="#eef5f3"/><stop offset="100%" stop-color="#c2d3cf"/></radialGradient>
+  <radialGradient id="${p}wheel" fx="30%" fy="28%" cx="42%" cy="40%" r="65%"><stop offset="0%" stop-color="#537179"/><stop offset="55%" stop-color="#253c43"/><stop offset="100%" stop-color="#101f24"/></radialGradient>
+  <linearGradient id="${p}coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#e8f1ed"/><stop offset="100%" stop-color="#b9cdc5"/></linearGradient>
+  <linearGradient id="${p}metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#eef5f2"/><stop offset="45%" stop-color="#b7cac4"/><stop offset="80%" stop-color="#7d968f"/><stop offset="100%" stop-color="#cadad5"/></linearGradient>
+  <linearGradient id="${p}pillow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffef6"/><stop offset="60%" stop-color="#e6ead8"/><stop offset="100%" stop-color="#bfc6b0"/></linearGradient>
+  <linearGradient id="${p}sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b2e2f2"/><stop offset="100%" stop-color="#dff6fb"/></linearGradient>
+  <radialGradient id="${p}v0" fx="30%" fy="26%" cx="44%" cy="40%" r="65%"><stop offset="0%" stop-color="${shade(vColors[0],38)}"/><stop offset="55%" stop-color="${vColors[0]}"/><stop offset="100%" stop-color="${shade(vColors[0],-34)}"/></radialGradient>
+  <radialGradient id="${p}v1" fx="30%" fy="26%" cx="44%" cy="40%" r="65%"><stop offset="0%" stop-color="${shade(vColors[1],38)}"/><stop offset="55%" stop-color="${vColors[1]}"/><stop offset="100%" stop-color="${shade(vColors[1],-34)}"/></radialGradient>
+  <radialGradient id="${p}v2" fx="30%" fy="26%" cx="44%" cy="40%" r="65%"><stop offset="0%" stop-color="${shade(vColors[2],38)}"/><stop offset="55%" stop-color="${vColors[2]}"/><stop offset="100%" stop-color="${shade(vColors[2],-34)}"/></radialGradient>
+  <pattern id="${p}tiles" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0v46" fill="none" stroke="#c2d6ce" stroke-width="1.2"/></pattern>
+  <pattern id="${p}ribs" width="6" height="20" patternUnits="userSpaceOnUse"><rect width="3" height="20" fill="#9fb5af"/><rect x="3" width="3" height="20" fill="#859d96"/></pattern>
  </defs>
- <!-- Room Background -->
- <rect x="0" y="0" width="640" height="395" fill="${url('wall')}"/><rect x="0" y="0" width="640" height="395" fill="${url('tiles')}" opacity=".55"/>
- <rect x="0" y="318" width="640" height="77" fill="#d8eae1"/><path d="M0 318h640" stroke="#b6d2c5" stroke-width="4"/>
- <rect x="0" y="395" width="640" height="205" fill="${url('floor')}"/><path d="M0 395h640" stroke="${INK}" stroke-opacity=".22" stroke-width="3"/>
- <path d="M0 448h640M0 515h640M90 395 10 600M210 395 165 600M330 395l20 205M450 395l70 205M565 395l75 170" stroke="#bdd5c8" stroke-width="1.8" opacity=".6"/>
 
- <!-- Window (clear of doctor) -->
+ <!-- 3D Isometric-Perspective Hospital Room -->
+ <rect x="176" y="0" width="464" height="390" fill="#d9e7e1"/>
+ <rect x="176" y="0" width="464" height="390" fill="${url('tiles')}" opacity=".75"/>
+ <path d="M0 0h176v24L0 130Z" fill="#e4efe9"/>
+ <path d="M0 130 176 24v352L0 476Z" fill="#b4cbc3"/>
+ <path d="M0 178 176 72M0 232 176 126M0 286 176 180M0 340 176 234M0 394 176 288M44 104v346M88 77v348M132 50v350" stroke="#a2bcb3" stroke-width="1.2" opacity=".7"/>
+ <path d="M0 122 176 16l9 5L0 132Z" fill="#eef6f2"/><path d="M0 132 185 21v7L0 140Z" fill="#c3d7cf"/>
+
+ <!-- 3D Perspective Floor -->
+ <path d="M0 476 176 376 640 404v196H0Z" fill="#cfe0d9"/>
+ <path d="M176 376 640 404M118 409l522 32M58 443l582 36M0 476l640 40M0 518l640 42M176 376 0 476m250-95L42 520m260-134L135 545m250-154L235 568m235-172L345 585m210-184L465 595" stroke="#b6ccc3" stroke-width="1.3" opacity=".75"/>
+
+ <!-- 3D Recessed Window -->
  <g>
-  <rect x="188" y="88" width="102" height="114" rx="12" fill="#c3ddd1" stroke="${INK}" stroke-width="2.4"/>
-  <rect x="196" y="96" width="86" height="98" rx="8" fill="${url('sky')}" stroke="${INK}" stroke-width="1.8"/>
-  <path d="M214 128q6-11 18-8 9-10 21-2 10 2 9 11-1 9-12 9h-30q-9 0-6-10Z" fill="#fff" opacity=".88"/>
-  <path d="M204 106l68 78m-66-32 42-48" stroke="#fff" stroke-width="5" opacity=".45" stroke-linecap="round"/>
-  <path d="M239 96v98m-43-49h86" stroke="#dff0e6" stroke-width="4"/>
-  <rect x="182" y="196" width="114" height="9" rx="4" fill="#edf6ed" stroke="${INK}" stroke-width="2"/>
+  <path d="M204 64h92v134h-92Z" fill="#b7cec5"/>
+  <path d="M212 70h84v120h-84Z" fill="${url('sky')}"/>
+  <path d="M222 104q7-10 18-7 9-9 20-1 9 2 8 10-1 8-11 8h-29q-8 0-6-10Z" fill="#fff" opacity=".82"/>
+  <path d="M254 70v120M212 130h84" stroke="#d9eae3" stroke-width="5"/>
+  <rect x="200" y="60" width="100" height="142" rx="4" fill="none" stroke="#e4efe9" stroke-width="6"/>
  </g>
 
- <!-- Framed Poster -->
+ <!-- 3D Extruded Medical Cross Plaque -->
  <g>
-  <rect x="314" y="94" width="84" height="86" rx="10" fill="#fffef7" stroke="${INK}" stroke-width="2.4"/>
-  <path d="M342 132h10v-10h12v10h10v12h-10v10h-12v-10h-10Z" fill="${ac}" stroke="${INK}" stroke-width="1.6"/>
-  <path d="M332 108h48m-48 56h36" stroke="#bdd3c5" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M332 74l-7 5v80l7-5Z" fill="#bfb8a8"/>
+  <path d="M332 154l-7 5h74l7-5Z" fill="#aca596"/>
+  <rect x="332" y="74" width="74" height="80" fill="#dfdbd0"/>
+  <path d="M361 93h14v14h14v14h-14v14h-14v-14h-14v-14h14Z" fill="#0d6958" transform="translate(-2 2)"/>
+  <path d="M361 93h14v14h14v14h-14v14h-14v-14h-14v-14h14Z" fill="#15967f"/>
  </g>
 
- <!-- Wall ECG Monitor -->
+ <!-- 3D Overhead Surgical Ceiling Canopy -->
  <g>
-  <path d="M487 184v32m-20 0h40" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
-  <rect x="414" y="88" width="144" height="98" rx="14" fill="#edf6ee" stroke="${INK}" stroke-width="2.6"/>
-  <rect x="424" y="98" width="124" height="68" rx="8" fill="#284c54" stroke="${INK}" stroke-width="1.8"/>
-  <path d="M433 116h26m-26 7h17" stroke="#90cbb8" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-  <path class="ecg-trace" d="M432 142h18l5-7 7 16 8-34 9 37 8-12h42" fill="none" stroke="#99f3d5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="ecg-flat" d="M432 142h107" fill="none" stroke="#ff6b72" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="534" cy="112" r="5" fill="#77e69b" class="signal-point"/>
-  <circle cx="487" cy="176" r="4" fill="${ac}" class="signal-point"/>
+  <path d="M206 28 496 62 472 78 178 42Z" fill="#f7fbf9"/>
+  <path d="M178 42 472 78v11L178 53Z" fill="#d3e2db"/>
+  <path d="M472 78 496 62v11l-24 16Z" fill="#b4c8bf"/>
  </g>
 
- <!-- Medical Cabinet & Cute Potted Plant -->
+ <!-- 3D Extruded Wall ECG Monitor -->
  <g>
-  <rect x="454" y="302" width="84" height="93" rx="10" fill="#d9ece3" stroke="${INK}" stroke-width="2.5"/>
-  <rect x="452" y="298" width="88" height="12" rx="5" fill="#eff8ef" stroke="${INK}" stroke-width="2.3"/>
-  <path d="M496 310v85" stroke="${INK}" stroke-width="2"/>
-  <circle cx="487" cy="342" r="3.5" fill="${INK}"/><circle cx="505" cy="342" r="3.5" fill="${INK}"/>
-  <path d="M489 298q-18-30-29-22 3 24 29 22m2 0q20-34 31-24-8 27-31 24m0-1q-3-36 7-35 14 21-7 35" fill="#63b380" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="476" y="274" width="28" height="24" rx="4" fill="#d49e72" stroke="${INK}" stroke-width="2.2"/>
-  <path d="M473 274h34" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M490 112l-10 6v90l10 4Z" fill="#b0c5bd"/>
+  <path d="M490 112l-10 6 122 8 10-6Z" fill="#eef6f2"/>
+  <path d="M490 112l122 8v92l-122-8Z" fill="#dae8e2"/>
+  <path d="M498 122l106 7v70l-106-7Z" fill="#0d2932"/>
+  <path d="M506 177l14 1m10 1 14 1m10 1 14 1" stroke="#538781" stroke-width="3" stroke-linecap="round"/>
+  <path class="ecg-trace" d="M505 156l36 2 5-8 6 20 8-34 8 36 6-11 24 2" fill="none" stroke="#79f2c8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ecg-flat" d="M505 158l92 6" fill="none" stroke="#ff626b" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="592" cy="138" r="4" fill="#77e69b" class="signal-point"/>
  </g>
 
- <!-- Floor Shadows (zero filter cost) -->
- <ellipse cx="364" cy="456" rx="164" ry="15" fill="#7aa695" opacity=".24"/>
- <ellipse cx="106" cy="454" rx="52" ry="11" fill="#7aa695" opacity=".26"/>
- <ellipse cx="584" cy="452" rx="34" ry="9" fill="#7aa695" opacity=".24"/>
+ <!-- 3D Two-Tier Rolling Medical Cart -->
+ <g>
+  <ellipse cx="512" cy="398" rx="14" ry="5" fill="#1c3e37" opacity=".2"/><ellipse cx="576" cy="408" rx="14" ry="5" fill="#1c3e37" opacity=".2"/>
+  <path d="M512 282v106m50-118v106m-28-88v108m52-116v106" stroke="${url('metal')}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="512" cy="392" r="9.5" fill="${url('wheel')}"/><circle cx="562" cy="378" r="9.5" fill="${url('wheel')}"/>
+  <circle cx="534" cy="402" r="9.5" fill="${url('wheel')}"/><circle cx="586" cy="388" r="9.5" fill="${url('wheel')}"/>
+  <path d="M500 322l60-16 34 13-60 16Z" fill="#c5d7d0"/>
+  <path d="M500 322v16l34 13v-16Z" fill="${url('ribs')}"/><path d="M534 335v16l60-16v-16Z" fill="#8ca39c"/>
+  <path d="M500 272l60-16 34 13-60 16Z" fill="#f4faf7"/>
+  <path d="M500 272v12l34 13v-12Z" fill="#d5e4dd"/><path d="M534 285v12l60-16v-12Z" fill="#b4c8bf"/>
+ </g>
 
- <!-- Backup Nurse (far right, clear spacing) -->
- <g class="nurse-bob">
-  <path d="M572 372v66m24-66v66" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
-  <path d="M572 372v66m24-66v66" stroke="#7ba4a2" stroke-width="6.5" stroke-linecap="round"/>
-  <ellipse cx="567" cy="441" rx="10" ry="5.5" fill="#465f68" stroke="${INK}" stroke-width="2"/>
-  <ellipse cx="601" cy="441" rx="10" ry="5.5" fill="#465f68" stroke="${INK}" stroke-width="2"/>
-  <path d="M555 304q29-14 58 0l5 72q-32 10-68 0Z" fill="${url('coat')}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+ <!-- 3D Floor Contact Shadows -->
+ <ellipse cx="146" cy="396" rx="42" ry="11" fill="#1b3e37" opacity=".22"/>
+ <path d="M156 404 440 442 492 412 214 378Z" fill="#1b3e37" opacity=".18"/>
+ <ellipse cx="595" cy="422" rx="28" ry="8" fill="#1b3e37" opacity=".2"/>
+
+ <!-- 3D Assistant Nurse (Right side, seamless connected limbs & neck) -->
+ <g class="nurse-bob" data-actor="nurse">
+  ${legs3D(595,346,412,11,12,'#344c54','#516e78','#88a5af',url('wheel'))}
+  <!-- Connected Neck -->
+  <rect x="588" y="254" width="14" height="22" rx="6" fill="${url('nSkin')}"/>
+  <ellipse cx="595" cy="259" rx="7" ry="3" fill="${nDark}" opacity=".22"/>
+  <!-- 3D Nurse Uniform Torso -->
+  <path d="M570 274c14-9 36-9 50 0l3 74c-18 7-38 7-56 0Z" fill="${url('coat')}" stroke="#b7cbc3" stroke-width="1.2"/>
+  <path d="M587 271l8 16 8-16Z" fill="${url('scrub')}"/>
   <g class="nurse-play">
-   <rect x="550" y="324" width="32" height="36" rx="5" transform="rotate(-10 566 342)" fill="#b9dcd6" stroke="${INK}" stroke-width="2"/>
-   <path d="M556 334h18m-17 7h15m-14 7h11" stroke="${INK}" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+   ${limb3D(573,280,562,302,570,320,10,'#93aba3','#e5efeb','#ffffff')}
+   ${limb3D(617,280,624,302,606,318,10,'#93aba3','#e5efeb','#ffffff')}
+   <rect x="566" y="298" width="26" height="32" rx="4.5" transform="rotate(-7 579 314)" fill="${url('glove')}" stroke="#579c94" stroke-width="1"/>
+   <path d="M572 308h14m-14 6h12m-12 6h9" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".82"/>
+   <circle cx="592" cy="316" r="4.5" fill="${url('nSkin')}"/>
   </g>
   <g class="nurse-win">
-   <path d="M556 312l-14-24M612 312l14-24" stroke="#fffef6" stroke-width="10" stroke-linecap="round"/>
-   <path d="M556 312l-14-24M612 312l14-24" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+   ${limb3D(574,280,558,264,554,244,10,'#93aba3','#e5efeb','#ffffff')}
+   ${limb3D(616,280,630,264,634,244,10,'#93aba3','#e5efeb','#ffffff')}
+   <circle cx="554" cy="242" r="5" fill="${url('nSkin')}"/><circle cx="634" cy="242" r="5" fill="${url('nSkin')}"/>
   </g>
-  <circle cx="584" cy="272" r="27" fill="#f3c5a6" stroke="${INK}" stroke-width="2.5"/>
-  <path d="M558 270q-3-33 26-32 29-2 29 31l-8-5-5-11q-22 11-39 2Z" fill="${hair[(j+2)%10]}" stroke="${INK}" stroke-width="2.3" stroke-linejoin="round"/>
-  <rect x="562" y="236" width="44" height="14" rx="6" fill="#fffef6" stroke="${INK}" stroke-width="2.2"/>
-  <path d="M584 239v8m-4-4h8" stroke="${ac}" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- 3D Nurse Head -->
+  <ellipse cx="571" cy="238" rx="4" ry="6" fill="${url('nSkin')}"/><ellipse cx="619" cy="238" rx="4" ry="6" fill="${url('nSkin')}"/>
+  <circle cx="595" cy="236" r="24" fill="${url('nSkin')}" stroke="${nDark}" stroke-width=".9"/>
+  <circle cx="595" cy="207" r="11" fill="${url('nHair')}"/>
+  <path d="M571 232c-2-23 17-29 24-29s26 6 24 29c-6-10-14-14-24-14s-18 4-24 14Z" fill="${url('nHair')}"/>
+  <ellipse cx="595" cy="208" rx="19" ry="6" fill="${url('coat')}" stroke="#b8ccc4" stroke-width="1"/>
+  <path d="M595 204v7m-3.5-3.5h7" stroke="${ac}" stroke-width="2.2" stroke-linecap="round"/>
   <g class="nurse-play">
-   <circle cx="574" cy="274" r="2.8" fill="${INK}"/><circle cx="594" cy="274" r="2.8" fill="${INK}"/>
-   <path d="M580 284q4 3 8 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+   <ellipse cx="586" cy="236" rx="4.6" ry="5" fill="${url('eye')}"/><ellipse cx="604" cy="236" rx="4.6" ry="5" fill="${url('eye')}"/>
+   <circle cx="586" cy="236.5" r="2.6" fill="#183238"/><circle cx="604" cy="236.5" r="2.6" fill="#183238"/>
+   <circle cx="587" cy="235" r="1" fill="#fff"/><circle cx="605" cy="235" r="1" fill="#fff"/>
+   ${nose3D(595,241,nDark)}
+   <path d="M590 248q5 3.5 10 0" fill="none" stroke="#7c4843" stroke-width="1.7" stroke-linecap="round"/>
   </g>
   <g class="nurse-win">
-   <path d="M570 274q4-5 8 0m12 0q4-5 8 0" fill="none" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/>
-   <path d="M577 283q7 8 14 0Z" fill="#e0676c" stroke="${INK}" stroke-width="1.6"/>
+   <path d="M581 235q5-5 10 0m8 0q5-5 10 0" fill="none" stroke="#183238" stroke-width="2.1" stroke-linecap="round"/>
+   ${nose3D(595,241,nDark)}
+   <path d="M588 246q7 8 14 0Z" fill="#d9575f"/>
   </g>
   <g class="nurse-fail">
-   <circle cx="574" cy="273" r="4.2" fill="#fff" stroke="${INK}" stroke-width="1.8"/><circle cx="594" cy="273" r="4.2" fill="#fff" stroke="${INK}" stroke-width="1.8"/>
-   <circle cx="574" cy="273" r="1.6" fill="${INK}"/><circle cx="594" cy="273" r="1.6" fill="${INK}"/>
-   <ellipse cx="584" cy="286" rx="4" ry="5" fill="#e0676c" stroke="${INK}" stroke-width="1.8"/>
+   <circle cx="586" cy="236" r="4.8" fill="${url('eye')}"/><circle cx="604" cy="236" r="4.8" fill="${url('eye')}"/>
+   <circle cx="586" cy="236" r="1.9" fill="#183238"/><circle cx="604" cy="236" r="1.9" fill="#183238"/>
+   ${nose3D(595,241,nDark)}
+   <ellipse cx="595" cy="249" rx="3.8" ry="4.5" fill="#7c383d"/>
+  </g>
+ </g>
+
+ <!-- Main 3D Doctor (Back Arm -> Connected Legs -> Torso -> Connected Neck -> Head) -->
+ <g data-actor="doctor">
+  ${docBackArm}
+  ${legs3D(146,318,388,15,17,'#324952','#4e6a74','#83a1ab',url('wheel'))}
+  <!-- Connected Neck with Chin Cast Shadow -->
+  <path d="M136 204h20v26h-20Z" fill="${url('dSkin')}"/>
+  <ellipse cx="146" cy="210" rx="10" ry="4.5" fill="${dDark}" opacity=".25"/>
+  <!-- 3D Torso, V-Neck Scrubs & Tailored Lab Coat Lapels -->
+  <path d="M106 234c20-13 60-13 80 0l5 88c-28 9-62 9-90 0Z" fill="${url('scrub')}"/>
+  <path d="M135 224l11 20 11-20Z" fill="${url('dSkin')}"/>
+  <path d="M104 234c10-7 22-10 31-10l4 99c-14 0-28-3-39-7Zm84 0c-10-7-22-10-31-10l-4 99c14 0 28-3 39-7Z" fill="${url('coat')}" stroke="#b6cac2" stroke-width="1.2"/>
+  <path d="M134 224l-12 28 13 7 6 22m16-57 12 28-13 7-6 22" fill="none" stroke="#b4c8c0" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="158" y="282" width="18" height="22" rx="3.5" fill="#e3ede9" stroke="#b2c6be" stroke-width="1.1"/>
+  <path d="M163 278v6" stroke="${ac}" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M131 226q-10 26 2 44m28-44q10 26-2 44" fill="none" stroke="#2f4f57" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="159" cy="272" r="5.5" fill="${url('metal')}" stroke="#57706a" stroke-width="1"/>
+
+  <!-- 3D Volumetric Doctor Head -->
+  <g class="doctor-head">
+   ${docHairBack}
+   <ellipse cx="109" cy="179" rx="6" ry="9.5" fill="${url('dSkin')}" stroke="${dDark}" stroke-width="1"/>
+   <ellipse cx="183" cy="179" rx="6" ry="9.5" fill="${url('dSkin')}" stroke="${dDark}" stroke-width="1"/>
+   <ellipse cx="146" cy="175" rx="38" ry="39" fill="${url('dSkin')}" stroke="${dDark}" stroke-width="1.1"/>
+   ${docHairFront}
+   <!-- 3D Sculpted Medical Cap -->
+   <ellipse cx="146" cy="130" rx="30" ry="9.5" fill="${url('coat')}" stroke="#b6cac2" stroke-width="1.2"/>
+   <path d="M146 125v10m-5-5h10" stroke="${ac}" stroke-width="3.2" stroke-linecap="round"/>
+   <!-- Natural 3D Eyes & Eyelids -->
+   <ellipse cx="131" cy="176" rx="8.8" ry="9.2" fill="${shade(skin,-20)}" opacity=".38"/>
+   <ellipse cx="161" cy="176" rx="8.8" ry="9.2" fill="${shade(skin,-20)}" opacity=".38"/>
+   <ellipse cx="131" cy="176" rx="7.8" ry="8.4" fill="${url('eye')}"/>
+   <ellipse cx="161" cy="176" rx="7.8" ry="8.4" fill="${url('eye')}"/>
+   <circle cx="132.5" cy="177.5" r="4.8" fill="#1d3c44"/><circle cx="162.5" cy="177.5" r="4.8" fill="#1d3c44"/>
+   <circle cx="132.5" cy="177.5" r="2.5" fill="#09181c"/><circle cx="162.5" cy="177.5" r="2.5" fill="#09181c"/>
+   <circle cx="134.2" cy="175" r="1.9" fill="#fff"/><circle cx="164.2" cy="175" r="1.9" fill="#fff"/>
+   <circle cx="131" cy="179.5" r=".8" fill="#fff"/><circle cx="161" cy="179.5" r=".8" fill="#fff"/>
+   <path d="M123 172q8-5 16 0m14 0q8-5 16 0" fill="none" stroke="#241c19" stroke-width="1.8" stroke-linecap="round"/>
+   ${isDocFemale?`<path d="M122 172l-2.5-2.5m50 2.5 2.5-2.5" stroke="#241c19" stroke-width="1.8" stroke-linecap="round"/>`:''}
+   <path d="M121 163q9-5 18-1m14 0q9-4 18 1" fill="none" stroke="${h}" stroke-width="3" stroke-linecap="round"/>
+   ${docGlasses}
+   <!-- Natural Sculpted 3D Nose, Cheeks & Expression -->
+   <ellipse cx="119" cy="187" rx="6" ry="3.2" fill="#e57d7d" opacity=".36"/>
+   <ellipse cx="173" cy="187" rx="6" ry="3.2" fill="#e57d7d" opacity=".36"/>
+   ${nose3D(146,184,dDark)}
+   ${docMustache}
+   <path d="M139 198q7 3.5 14 0" fill="none" stroke="${shade(skin,-46)}" stroke-width="2.2" stroke-linecap="round"/>
+   <path class="sweat-drop" d="M177 154q4.5 7.5 0 11t-4.5-3.5q0-3.5 4.5-7.5Z" fill="#79d6fa"/>
   </g>
  </g>
 
  ${procedure}
 
- <!-- Hospital Bed -->
+ <!-- 3D Hospital Bed in 3/4 Perspective -->
  <g>
-  <path d="M214 398v46m294-46v46" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
-  <path d="M214 398v46m294-46v46" stroke="#a6c0b7" stroke-width="6.5" stroke-linecap="round"/>
-  <circle cx="214" cy="450" r="8" fill="#5b7874" stroke="${INK}" stroke-width="2.2"/><circle cx="508" cy="450" r="8" fill="#5b7874" stroke="${INK}" stroke-width="2.2"/>
-  <rect x="198" y="276" width="16" height="128" rx="7" fill="#c9dfd5" stroke="${INK}" stroke-width="2.6"/>
-  <rect x="510" y="318" width="15" height="86" rx="7" fill="#c9dfd5" stroke="${INK}" stroke-width="2.6"/>
-  <rect x="206" y="348" width="312" height="52" rx="16" fill="#bdd5cb" stroke="${INK}" stroke-width="2.6"/>
-  <rect x="206" y="338" width="312" height="44" rx="16" fill="${url('bed')}" stroke="${INK}" stroke-width="2.6"/>
-  <path d="M225 364h274" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+  <!-- Back Bed Legs & 3D Wheels -->
+  <path d="M224 344v38m242-18v38" stroke="${url('metal')}" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="224" cy="388" r="12" fill="${url('wheel')}"/><circle cx="224" cy="388" r="4" fill="${url('metal')}"/>
+  <circle cx="466" cy="408" r="12" fill="${url('wheel')}"/><circle cx="466" cy="408" r="4" fill="${url('metal')}"/>
+  <!-- Front Bed Legs & 3D Wheels -->
+  <path d="M186 356v44m244-16v46" stroke="${url('metal')}" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="186" cy="408" r="13" fill="${url('wheel')}"/><circle cx="186" cy="408" r="4.5" fill="${url('metal')}"/>
+  <circle cx="430" cy="438" r="13" fill="${url('wheel')}"/><circle cx="430" cy="438" r="4.5" fill="${url('metal')}"/>
 
-  <!-- Lying Sick Patient -->
-  <g class="lying-patient"><g class="breathing">
-   <ellipse cx="254" cy="328" rx="40" ry="21" fill="#fffdf3" stroke="${INK}" stroke-width="2.5" transform="rotate(-7 254 328)"/>
-   <ellipse cx="254" cy="298" rx="33" ry="31" fill="${patientSkin}" stroke="${INK}" stroke-width="2.6"/>
-   <path d="M222 292q-2-31 28-33 31-2 39 24l-14-3-3-10q-26 15-50 11Z" fill="${ph}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
-   <ellipse cx="220" cy="304" rx="5.5" ry="8" fill="${patientSkin}" stroke="${INK}" stroke-width="2.2"/>
-   <g class="patient-asleep">${sickEyes}</g>
-   <g class="patient-awake"><circle cx="239" cy="296" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.8"/><circle cx="261" cy="296" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.8"/><circle cx="240" cy="296" r="2.2" fill="${INK}"/><circle cx="262" cy="296" r="2.2" fill="${INK}"/></g>
-   <ellipse cx="232" cy="308" rx="6" ry="3" fill="#eb8a8a" opacity=".55"/><ellipse cx="266" cy="308" rx="6" ry="3" fill="#eb8a8a" opacity=".55"/>
-   ${sickMouth}
-   <path class="sweat-drop" d="M279 276q5 8 0 12t-5-4q0-4 5-8Z" fill="#7bd3f7" stroke="${INK}" stroke-width="1.5"/>
-   <path d="M284 307q32-8 60 6l5 40q-36 7-69-5Z" fill="#eef6e4" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
-   <path d="M294 333q10 22 36 22" fill="none" stroke="${patientSkin}" stroke-width="14" stroke-linecap="round"/>
-   <path d="M294 333q10 22 36 22" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" opacity=".25"/>
-   <path d="M332 316q18-11 46-9l122 11q20 2 22 25l1 22q-74 12-187-1Z" fill="${url('blanket')}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
-   <path d="M346 320q28-6 66 0m-56 26q64 6 126-1" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
-   <path d="M366 311v52" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
+  <!-- 3D Ribbed Bed Base Frame -->
+  <path d="M146 322 198 300 488 332 440 356Z" fill="#b7cbc4"/>
+  <path d="M146 322 440 356v26L146 348Z" fill="${url('ribs')}"/>
+  <path d="M146 322 440 356v26L146 348Z" fill="none" stroke="#7d968f" stroke-width="1.5"/>
+  <path d="M440 356 488 332v26l-48 24Z" fill="#7a948d"/>
+
+  <!-- 3D Mattress & Plump 3D Pillow -->
+  <path d="M166 304 210 286 476 315 436 335Z" fill="#f7fbf9"/>
+  <path d="M166 304 436 335v17L166 321Z" fill="#e2ece8"/>
+  <path d="M436 335 476 315v17l-40 20Z" fill="#c6d6d0"/>
+  <ellipse cx="214" cy="292" rx="43" ry="15" fill="${url('pillow')}" transform="rotate(4 214 292)"/>
+  <ellipse cx="216" cy="288" rx="28" ry="8" fill="#b8c0aa" opacity=".35" transform="rotate(4 216 288)"/>
+
+  <!-- Lying 3D Volumetric Patient (Connected Head -> Neck -> Gown Torso -> Blanket & One-Piece Arm) -->
+  <g class="lying-patient" data-actor="patient"><g class="breathing">
+   <!-- Connected 3D Neck & Hospital Gown Torso -->
+   <path d="M232 270l28 8-6 20-28-10Z" fill="${url('pSkin')}"/>
+   <path d="M246 274c24-8 54 2 68 24l-10 28-64-14Z" fill="${url('coat')}" stroke="#b8ccc4" stroke-width="1.1"/>
+   <path d="M246 274l13 11-7 11-10-8Z" fill="${url('pSkin')}"/>
+   <path d="M296 290c38-6 84 4 122 22l-30 22-96-18Z" fill="#89a8b8"/>
+
+   <!-- 3D Patient Head resting snugly on the pillow -->
+   <ellipse cx="187" cy="273" rx="5.5" ry="7.5" fill="${url('pSkin')}" stroke="${pDark}" stroke-width="1"/>
+   <ellipse cx="218" cy="264" rx="33" ry="30" fill="${url('pSkin')}" stroke="${pDark}" stroke-width="1.1" transform="rotate(-8 218 264)"/>
+   ${patHair}
+   <g class="patient-asleep">${patSickEyes}</g>
+   <g class="patient-awake">
+    <ellipse cx="207" cy="263" rx="6.8" ry="7.2" fill="${url('eye')}"/><ellipse cx="231" cy="266" rx="6.8" ry="7.2" fill="${url('eye')}"/>
+    <circle cx="208" cy="263" r="3.8" fill="#1d3840"/><circle cx="232" cy="266" r="3.8" fill="#1d3840"/>
+    <circle cx="209.2" cy="261.2" r="1.5" fill="#fff"/><circle cx="233.2" cy="264.2" r="1.5" fill="#fff"/>
+   </g>
+   <path d="M199 251q7-3 14 1m12 2q7-2 14 3" fill="none" stroke="${ph}" stroke-width="2.4" stroke-linecap="round"/>
+   <ellipse cx="197" cy="272" rx="6" ry="3" fill="#ea7e83" opacity=".46"/>
+   <ellipse cx="237" cy="276" rx="6" ry="3" fill="#ea7e83" opacity=".46"/>
+   ${nose3D(219,269,pDark)}
+   <path d="M212 279q5.5 2.5 11 0" fill="none" stroke="${shade(patientSkin,-45)}" stroke-width="2" stroke-linecap="round"/>
+   ${patThermometer}${lazyBread}
+   <path class="sweat-drop" d="M244 246q4 6.5 0 10t-4-3.5q0-3 4-6.5Z" fill="#79d6fa"/>
+
+   <!-- 3D Volumetric Puffed Blanket with Folded Top-Sheet Cuff -->
+   <path d="M296 316C312 282 448 286 478 322C488 338 468 355 426 353L298 338Z" fill="${url('blanket')}"/>
+   <path d="M295 337c0-26 14-43 29-43l10 1c-14 2-27 18-27 43Z" fill="#f4faf7" stroke="#cddcd6" stroke-width="1"/>
+   <path d="M322 314l132 16m-66-16-6 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".78"/>
+
+   <!-- Seamless One-Piece Patient Arm emerging from gown sleeve onto blanket edge -->
+   <path d="M254 282c8-2 15 3 16 11l-12 7c-4-5-6-12-4-18Z" fill="${url('coat')}" stroke="#b8ccc4" stroke-width="1.1"/>
+   ${limb3D(262,290,278,312,304,313,12.5,pDark,patientSkin,shade(patientSkin,28))}
+   ${hand3D(306,313,4,url('pSkin'),pDark,'')}
   </g>${treatment}${airway}${bag}${air}${mist}</g>
+
+  <!-- Doctor's Front Arm (rooted at front coat shoulder, reaching smoothly over bed) -->
+  <g data-actor="doctor">${docFrontArm}</g>
+
+  <!-- 3D Tubular Chrome Side Safety Rail (in front of bed) -->
+  <path d="M244 352v-34l174 20v34" fill="none" stroke="#6d8780" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 352v-34l174 20v34" fill="none" stroke="#eef6f3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
  </g>
 
- <!-- Main Doctor (Left of bed, clear silhouette) -->
- <g>
-  <path d="M84 378v58m44-58v58" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>
-  <path d="M84 378v58m44-58v58" stroke="#7da1a8" stroke-width="11" stroke-linecap="round"/>
-  <ellipse cx="75" cy="441" rx="14" ry="7.5" fill="#465d68" stroke="${INK}" stroke-width="2.4"/>
-  <ellipse cx="137" cy="441" rx="14" ry="7.5" fill="#465d68" stroke="${INK}" stroke-width="2.4"/>
-  <path d="M64 268q42-18 84 0l10 118q-50 13-104 0Z" fill="${url('coat')}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
-  <path d="M106 270v120m-16-118-6 26 22 15 21-15-6-26" fill="#f7fbf7" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M92 271l14 26 14-26Z" fill="${ac}" opacity=".75"/>
-  <rect x="74" y="328" width="20" height="24" rx="4" fill="#e5f0eb" stroke="${INK}" stroke-width="2"/>
-  <rect x="121" y="321" width="22" height="28" rx="4" fill="${ac}" stroke="${INK}" stroke-width="2"/>
-  <path d="M126 330h12m-12 6h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M90 268q-14 34 2 52m30-52q16 34 4 50" stroke="#4f8387" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <circle cx="125" cy="322" r="7.5" fill="#7bb7bd" stroke="${INK}" stroke-width="2.2"/>
+ <!-- 3 Volumetric 3D Viruses -->
+ <g class="virus v1" data-v="0" data-actor="virus" transform="translate(274 186)">${virusArt(p,0,j)}</g>
+ <g class="virus v2" data-v="1" data-actor="virus" transform="translate(356 174) scale(.86)">${virusArt(p,1,j)}</g>
+ <g class="virus v3" data-v="2" data-actor="virus" transform="translate(448 212) scale(.92)">${virusArt(p,2,j)}</g>
 
-  <g class="doctor-head">
-   <ellipse cx="67" cy="220" rx="7" ry="10.5" fill="${skin}" stroke="${INK}" stroke-width="2.4"/>
-   <ellipse cx="145" cy="220" rx="7" ry="10.5" fill="${skin}" stroke="${INK}" stroke-width="2.4"/>
-   <ellipse cx="106" cy="218" rx="39" ry="40" fill="${skin}" stroke="${INK}" stroke-width="2.8"/>
-   ${hairTop}
-   <path d="M72 178q34-15 68 0l-3 18q-33-10-63 1Z" fill="#fffef6" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
-   <path d="M106 178v12m-6-6h12" stroke="${ac}" stroke-width="3.6" stroke-linecap="round"/>
-   <circle cx="93" cy="215" r="5" fill="#fff" stroke="${INK}" stroke-width="1.8"/><circle cx="121" cy="215" r="5" fill="#fff" stroke="${INK}" stroke-width="1.8"/>
-   <circle cx="94" cy="215" r="2.5" fill="${INK}"/><circle cx="122" cy="215" r="2.5" fill="${INK}"/>
-   <circle cx="95" cy="213.5" r="1" fill="#fff"/><circle cx="123" cy="213.5" r="1" fill="#fff"/>
-   <path d="M84 203q8-5 15 0m15 0q8-5 15 0" stroke="${INK}" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-   ${glasses}
-   <ellipse cx="81" cy="226" rx="6.5" ry="3.2" fill="#e58c86" opacity=".5"/><ellipse cx="132" cy="226" rx="6.5" ry="3.2" fill="#e58c86" opacity=".5"/>
-   <path d="M90 229q17 7 33 0l-3 18q-14 8-28 0Z" fill="#9bd8d3" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
-   <path d="M93 236q14 5 26 0m-24 6q12 4 22 0" stroke="#ecfff9" stroke-width="1.8" stroke-linecap="round"/>
-   <path d="M68 223l22 11m33 0 21-11" stroke="${INK}" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
-   <path class="sweat-drop" d="M138 193q5 7 0 11t-5-4q0-4 5-7Z" fill="#7bd3f7" stroke="${INK}" stroke-width="1.5"/>
-  </g>
-  ${handsMarkup}
- </g>
-
- <!-- Funny Viruses -->
- <g class="virus v1" data-v="0" transform="translate(372 206)">${virusArt('#ab8cd8',j)}</g>
- <g class="virus v2" data-v="1" transform="translate(594 176) scale(.76)">${virusArt('#e48eb2',j+1)}</g>
- <g class="virus v3" data-v="2" transform="translate(375 434) scale(.70)">${virusArt('#76bfb0',j+2)}</g>
-
- ${outcomeArt(level,patientSkin,ph,url('blanket'))}
- <g transform="translate(254 240)"><g class="success-heart"><path d="M0 0C-18-18-26 9 0 23 26 9 18-18 0 0Z" fill="#f08387" stroke="${INK}" stroke-width="1.8"/></g></g>
- <g transform="translate(332 248)"><g class="success-heart h2"><path d="M0 0C-15-15-21 7 0 19 21 7 15-15 0 0Z" fill="#8fd69f" stroke="${INK}" stroke-width="1.8"/></g></g>
+ ${outcomeArt(level,p,isPatFemale,patientSkin,ph)}
+ <g transform="translate(238 188)"><g class="success-heart"><path d="M0 0C-18-18-26 9 0 23 26 9 18-18 0 0Z" fill="#f07279"/></g></g>
+ <g transform="translate(316 196)"><g class="success-heart h2"><path d="M0 0C-15-15-21 7 0 19 21 7 15-15 0 0Z" fill="#63d488"/></g></g>
  </svg>`;
 }
 function setSceneView(){
  const mobile=window.innerWidth<=800,landscape=window.innerHeight<530&&window.innerWidth>=650;
  document.querySelectorAll('.scene-svg').forEach(svg=>{
   const isHome=svg.closest('#homeArt');
-  svg.setAttribute('viewBox',mobile&&!landscape?(isHome?'40 148 585 320':'42 146 588 320'):'0 0 640 600');
+  svg.setAttribute('viewBox',mobile&&!landscape?(isHome?'75 95 545 355':'85 100 540 345'):'0 0 640 600');
   svg.setAttribute('preserveAspectRatio','xMidYMid meet');
  });
 }
+
+/* Cast and facial states are shared by the 3D scene and its SVG fallback. */
+(() => {
+ const cast=[
+  {doctor:{gender:'female',hair:'bun'},patient:{gender:'female',hair:'bob'},nurse:{gender:'female',hair:'ponytail'}},
+  {doctor:{gender:'male',hair:'sidepart',glasses:true},patient:{gender:'male',hair:'short'},nurse:{gender:'female',hair:'bun'}},
+  {doctor:{gender:'female',hair:'bob'},patient:{gender:'female',hair:'ponytail'},nurse:{gender:'male',hair:'short'}},
+  {doctor:{gender:'male',hair:'short',mustache:true},patient:{gender:'male',hair:'sidepart'},nurse:{gender:'female',hair:'bob'}},
+  {doctor:{gender:'female',hair:'ponytail'},patient:{gender:'male',hair:'short'},nurse:{gender:'female',hair:'bun'}},
+  {doctor:{gender:'male',hair:'sidepart',glasses:true},patient:{gender:'female',hair:'bun'},nurse:{gender:'male',hair:'sidepart'}},
+  {doctor:{gender:'female',hair:'bun',glasses:true},patient:{gender:'male',hair:'sidepart'},nurse:{gender:'female',hair:'ponytail'}},
+  {doctor:{gender:'male',hair:'short',mustache:true},patient:{gender:'female',hair:'bob'},nurse:{gender:'female',hair:'bun'}},
+  {doctor:{gender:'female',hair:'bob'},patient:{gender:'male',hair:'sidepart',glasses:true},nurse:{gender:'male',hair:'short'}},
+  {doctor:{gender:'male',hair:'sidepart',glasses:true},patient:{gender:'female',hair:'ponytail',lazyBread:true},nurse:{gender:'female',hair:'bob'}}
+ ];
+ const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
+ function expression(role,{urgency=0,outcome=null,progress=0,home=false}={}){
+  const u=clamp(urgency),p=clamp(progress);
+  if(role==='soul')return{state:'peaceful',happy:.42,worry:0,focus:0,sad:0,eyeOpen:.04,mouthOpen:0,lookX:0,lookY:0};
+  if(outcome==='fail'){
+   if(role==='doctor'||role==='nurse')return{state:'sad',happy:0,worry:.18*(1-p),focus:0,sad:mix(.48,.96,p),eyeOpen:mix(.76,.54,p),mouthOpen:role==='nurse'?.22:0,lookX:.45,lookY:-.05,sweat:0};
+   return{state:'still',happy:0,worry:0,focus:0,sad:0,eyeOpen:mix(.16,.02,p),mouthOpen:0,lookX:0,lookY:0,sweat:0};
+  }
+  if(outcome==='win'){
+   if(role==='doctor'||role==='nurse')return{state:p>.35?'relieved':'focused',happy:.90*p,worry:0,focus:.4*(1-p),sad:0,eyeOpen:mix(.80,.92,p),mouthOpen:.20*p,lookX:role==='nurse'?-.30:.38,lookY:mix(-.02,0,p),sweat:0};
+   return{state:p>.35?'happy':'recovering',happy:.96*p,worry:.12*(1-p),focus:0,sad:0,eyeOpen:mix(.36,.92,p),mouthOpen:.26*p,lookX:.10,lookY:0,sweat:0};
+  }
+  if(home)return{state:'calm',happy:role==='doctor'?.32:role==='nurse'?.38:.44,worry:0,focus:role==='doctor'?.12:0,sad:0,eyeOpen:.88,mouthOpen:0,lookX:0,lookY:0,sweat:0};
+  if(role==='doctor')return{state:u>.7?'determined':'focused',happy:0,worry:u*.08,focus:.52+u*.42,sad:0,eyeOpen:.85-u*.10,mouthOpen:u>.82?.12:0,lookX:.52,lookY:-.025-u*.02,sweat:Math.max(0,(u-.55)/.45)};
+  if(role==='nurse')return{state:u>.7?'alert':'attentive',happy:.10*(1-u),worry:u*.24,focus:.32+u*.34,sad:0,eyeOpen:.86,mouthOpen:u>.8?.14:0,lookX:-.38,lookY:-.02,sweat:Math.max(0,(u-.68)/.32)};
+  return{state:u>.65?'exhausted':'unwell',happy:0,worry:.32+u*.46,focus:0,sad:.14,eyeOpen:.55-u*.22,mouthOpen:.20+u*.32,lookX:-.18,lookY:.02,sweat:Math.max(0,(u-.45)/.55)};
+ }
+ function profile(id){return cast[Math.max(0,Math.min(9,Number(id)-1))];}
+ function label(gender){return gender==='female'?'Nữ':'Nam';}
+ window.ERCharacters=Object.freeze({profile,expression,label,cast});
+})();
+
+/* Enhanced WebGL 3D Hospital & Anatomically Connected Character Engine */
+(() => {
+ 'use strict';
+ const PI=Math.PI,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
+ const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
+ const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const norm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];};
+ const vmix=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
+ const identity=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ function mm(a,b){const o=new Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o;}
+ function matrix(p=[0,0,0],s=[1,1,1],r=[0,0,0]){
+  const [x,y,z]=r,cx=Math.cos(x),sx=Math.sin(x),cy=Math.cos(y),sy=Math.sin(y),cz=Math.cos(z),sz=Math.sin(z);
+  const rx=[1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],ry=[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1],rz=[cz,sz,0,0,-sz,cz,0,0,0,0,1,0,0,0,0,1];
+  const m=mm(mm(rz,ry),rx);for(let i=0;i<3;i++)for(let j=0;j<3;j++)m[i*4+j]*=s[i];m[12]=p[0];m[13]=p[1];m[14]=p[2];return m;
+ }
+ function normalMatrix(m){const a=[m[0],m[1],m[2]],b=[m[4],m[5],m[6]],c=[m[8],m[9],m[10]],bc=cross(b,c),d=dot(a,bc)||1;return [...mul(bc,1/d),...mul(cross(c,a),1/d),...mul(cross(a,b),1/d)];}
+ function lookAt(eye,target){const z=norm(sub(eye,target)),x=norm(cross([0,1,0],z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];}
+ function ortho(l,r,b,t,n,f){return[2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1];}
+ const hex=s=>s.match(/[0-9a-f]{2}/gi).slice(0,3).map(x=>parseInt(x,16)/255);
+ const tint=(c,k)=>[clamp(c[0]*k),clamp(c[1]*k),clamp(c[2]*k)];
+ const C={white:[.94,.97,.95],cream:[.97,.95,.87],metal:[.60,.72,.75],dark:[.13,.24,.28],teal:[.13,.66,.58],gold:[1,.74,.22],red:[.92,.38,.42],glass:[.62,.92,.93],ink:[.12,.15,.20],pink:[.94,.56,.56],lip:[.76,.40,.42]};
+
+ function sphereMesh(nx=26,ny=18){const p=[],n=[],uv=[],ix=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const a=i/nx*PI*2,b=j/ny*PI,s=Math.sin(b),v=[s*Math.cos(a),Math.cos(b),s*Math.sin(a)];p.push(...v);n.push(...v);uv.push(i/nx,j/ny);}for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;ix.push(a,b,a+1,b,b+1,a+1);}return {p,n,uv,ix};}
+ function cylinderMesh(ns=22){const p=[],n=[],uv=[],ix=[];for(let j=0;j<=1;j++)for(let i=0;i<=ns;i++){const a=i/ns*PI*2;p.push(Math.cos(a),j*2-1,Math.sin(a));n.push(Math.cos(a),0,Math.sin(a));uv.push(i/ns,j);}for(let i=0;i<ns;i++)ix.push(i,i+ns+1,i+1,i+ns+1,i+ns+2,i+1);for(const sign of[-1,1]){const base=p.length/3;p.push(0,sign,0);n.push(0,sign,0);uv.push(.5,.5);for(let i=0;i<=ns;i++){const a=i/ns*PI*2;p.push(Math.cos(a),sign,Math.sin(a));n.push(0,sign,0);uv.push(Math.cos(a)*.5+.5,Math.sin(a)*.5+.5);}for(let i=0;i<ns;i++)ix.push(base,base+1+i+(sign<0?1:0),base+1+i+(sign<0?0:1));}return{p,n,uv,ix};}
+ function boxMesh(){const p=[],n=[],uv=[],ix=[];const faces=[[[1,0,0],[[1,-1,-1],[1,1,-1],[1,1,1],[1,-1,1]]],[[-1,0,0],[[-1,-1,1],[-1,1,1],[-1,1,-1],[-1,-1,-1]]],[[0,1,0],[[-1,1,-1],[-1,1,1],[1,1,1],[1,1,-1]]],[[0,-1,0],[[-1,-1,1],[-1,-1,-1],[1,-1,-1],[1,-1,1]]],[[0,0,1],[[1,-1,1],[1,1,1],[-1,1,1],[-1,-1,1]]],[[0,0,-1],[[-1,-1,-1],[-1,1,-1],[1,1,-1],[1,-1,-1]]]];for(const[normal,verts]of faces){const b=p.length/3;verts.forEach((v,i)=>{p.push(...v);n.push(...normal);uv.push(i===0||i===3?0:1,i<2?0:1);});ix.push(b,b+1,b+2,b,b+2,b+3);}return{p,n,uv,ix};}
+ function torusMesh(n1=32,n2=10){const p=[],n=[],uv=[],ix=[];for(let i=0;i<=n1;i++)for(let j=0;j<=n2;j++){const a=i/n1*PI*2,b=j/n2*PI*2,r=1+.10*Math.cos(b);p.push(r*Math.cos(a),.10*Math.sin(b),r*Math.sin(a));n.push(Math.cos(b)*Math.cos(a),Math.sin(b),Math.cos(b)*Math.sin(a));uv.push(i/n1,j/n2);}for(let i=0;i<n1;i++)for(let j=0;j<n2;j++){const a=i*(n2+1)+j,b=a+n2+1;ix.push(a,b,a+1,b,b+1,a+1);}return{p,n,uv,ix};}
+ const meshes={sphere:sphereMesh(),box:boxMesh(),cylinder:cylinderMesh(),torus:torusMesh()};
+
+ const VS=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec2 aUV;uniform mat4 uModel;uniform mat4 uVP;uniform mat3 uNormal;varying vec3 vWorld;varying vec3 vNormal;varying vec2 vUV;void main(){vec4 w=uModel*vec4(aPosition,1.0);vWorld=w.xyz;vNormal=normalize(uNormal*aNormal);vUV=aUV;gl_Position=uVP*w;}`;
+ const FS=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec3 uColor;uniform vec3 uEye;uniform float uAlpha;uniform float uKind;uniform float uUrgency;varying vec3 vWorld;varying vec3 vNormal;varying vec2 vUV;
+float hash(vec2 p){return fract(sin(dot(fract(p*.01),vec2(12.9898,78.233)))*437.586);}
+void main(){
+ vec3 n=normalize(vNormal);vec3 view=normalize(uEye-vWorld);
+ vec3 light=normalize(vec3(-0.45,1.25,1.05));
+ float ndl=dot(n,light);
+ float dif=max(ndl,0.0);
+ float fill=max(dot(n,normalize(vec3(1.0,.42,-.25))),0.0);
+ float back=max(dot(n,normalize(vec3(0.0,.6,-1.0))),0.0);
+ vec3 base=uColor;float rough=.28;float spe=.16;
+ if(uKind>0.5&&uKind<1.5){vec2 tile=abs(n.y)>.7?vWorld.xz:vWorld.xy;vec2 f=fract(tile*1.3);float grout=step(.966,max(f.x,f.y));base=mix(base,base*.80,grout);base*=.99+.02*hash(floor(vWorld.xz*1.3));spe=.13;}
+ if(uKind>1.5&&uKind<2.5){float weave=sin(vUV.x*110.0)*sin(vUV.y*95.0);base*=.992+.008*weave;dif=smoothstep(-0.15,1.0,ndl);rough=.12;spe=.06;}
+ if(uKind>2.5&&uKind<3.5){base*=.96+.04*sin(vUV.y*420.0);rough=.58;spe=.55;}
+ if(uKind>3.5&&uKind<4.5){
+  float wrap=smoothstep(-0.28,1.0,ndl);
+  vec3 sss=vec3(1.0,0.42,0.28)*max(0.0,0.35-abs(ndl))*0.18;
+  vec3 col=base*(0.46+wrap*0.54+fill*0.14)+sss;
+  float spec=pow(max(dot(n,normalize(light+view)),0.0),28.0);
+  col+=vec3(1.0,.96,.90)*spec*0.11;
+  col+=base*pow(1.0-max(dot(n,view),0.0),2.6)*0.15;
+  gl_FragColor=vec4(col,uAlpha);return;
+ }
+ vec3 col=base*(.46+dif*.56+fill*.13+back*.06);
+ float spec=pow(max(dot(n,normalize(light+view)),0.0),mix(18.0,88.0,rough));
+ col+=vec3(1.0,.98,.92)*spec*spe;
+ col+=base*pow(1.0-max(dot(n,view),0.0),2.8)*.14;
+ col+=vec3(.05,.008,.002)*uUrgency*max(n.x,0.0);
+ if(uKind>5.5&&uKind<6.5)col=base*(.92+dif*.10);
+ if(uKind>6.5)col=base;
+ gl_FragColor=vec4(col,uAlpha);
+}`;
+
+ class Builder{
+  constructor(){this.items=[];this.parent=identity();}
+  group(m,f){const p=this.parent;this.parent=mm(p,m);f();this.parent=p;}
+  object(mesh,p,s,c,kind=0,r=[0,0,0],alpha=1){this.items.push({mesh,m:mm(this.parent,matrix(p,s,r)),c,kind,alpha});}
+  ball(p,s,c,kind=0,r=[0,0,0],a=1){if(typeof s==='number')s=[s,s,s];this.object('sphere',p,s,c,kind,r,a);}
+  box(p,s,c,kind=0,r=[0,0,0],a=1){this.object('box',p,s,c,kind,r,a);}
+  cylinder(p,s,c,kind=0,r=[0,0,0],a=1){this.object('cylinder',p,s,c,kind,r,a);}
+  rod(a,b,r,c,kind=0,alpha=1){const d=sub(b,a),len=Math.hypot(...d);if(len<.001)return;const y=mul(d,1/len),x=norm(cross(Math.abs(y[2])>.9?[1,0,0]:[0,0,1],y)),z=cross(x,y),m=[...mul(x,r),0,...mul(y,len/2),0,...mul(z,r),0,...mul(vadd(a,b),.5),1];this.items.push({mesh:'cylinder',m:mm(this.parent,m),c,kind,alpha});}
+  capsule(a,b,r,c,kind=0,alpha=1){this.rod(a,b,r,c,kind,alpha);this.ball(a,r,c,kind,[0,0,0],alpha);this.ball(b,r,c,kind,[0,0,0],alpha);}
+  taper(a,b,r1,r2,c,kind=0,alpha=1){
+   const mid=vmix(a,b,.5),rm=(r1+r2)*.5;
+   this.ball(a,r1,c,kind,[0,0,0],alpha);
+   this.rod(a,mid,(r1+rm)*.5,c,kind,alpha);
+   this.ball(mid,rm,c,kind,[0,0,0],alpha);
+   this.rod(mid,b,(rm+r2)*.5,c,kind,alpha);
+   this.ball(b,r2,c,kind,[0,0,0],alpha);
+  }
+  line(points,r,c,kind=0,a=1){for(let i=1;i<points.length;i++)this.capsule(points[i-1],points[i],r,c,kind,a);}
+  ring(p,s,c,r=[0,0,0],a=1){this.object('torus',p,s,c,3,r,a);}
+ }
+
+ function point(m,p){return[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];}
+
+ function solveIK(shoulder,target,L1,L2,poleDir=[0,-1,0.5]){
+  const diff=sub(target,shoulder);
+  const rawDist=Math.hypot(...diff)||.001;
+  const maxReach=(L1+L2)*.992,minReach=Math.abs(L1-L2)+.02;
+  const d=clamp(rawDist,minReach,maxReach);
+  const dir=mul(diff,1/rawDist);
+  const end=vadd(shoulder,mul(dir,d));
+  const cosA=clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1);
+  const h=L1*Math.sqrt(Math.max(0,1-cosA*cosA));
+  let perp=sub(poleDir,mul(dir,dot(poleDir,dir)));
+  const pLen=Math.hypot(...perp);
+  perp=pLen>.001?mul(perp,1/pLen):norm(cross(dir,[0,1,0]));
+  const elbow=vadd(vadd(shoulder,mul(dir,L1*cosA)),mul(perp,h));
+  return{elbow,end};
+ }
+
+ function sculptHand(b,elbow,wrist,skin,cuffCol,opts={}){
+  const dir=norm(sub(wrist,elbow));
+  const side=norm(cross([0,1,0],dir));
+  const up=cross(dir,side);
+  const m=[side[0],side[1],side[2],0, dir[0],dir[1],dir[2],0, up[0],up[1],up[2],0, wrist[0],wrist[1],wrist[2],1];
+  b.group(m,()=>{
+   if(cuffCol){
+    b.cylinder([0,-.02,0],[.108,.028,.108],cuffCol,2);
+    b.ring([0,.005,0],[.104,.104,.104],cuffCol,[PI/2,0,0]);
+   }
+   const sc=opts.scale||1;
+   b.group(matrix([0,.055*sc,0],[sc,sc,sc],[opts.curl||.15,0,0]),()=>{
+    b.ball([0,0,0],[.088,.075,.052],skin,4);
+    const ts=opts.left?-1:1;
+    b.capsule([ts*.065,-.01,.015],[ts*.115,.045,.035],.024,skin,4);
+    b.capsule([ts*.115,.045,.035],[ts*.132,.085,.045],.021,skin,4);
+    for(let i=0;i<4;i++){
+     const fx=(i-1.5)*.038,len=.068-(Math.abs(i-1.2)*.008);
+     const p1=[fx,.058,.005],p2=[fx,.058+len,-.018],p3=[fx,.058+len*1.55,-.045];
+     b.capsule(p1,p2,.019,skin,4);
+     b.capsule(p2,p3,.016,skin,4);
+    }
+   });
+  });
+ }
+
+ function face(b,p,scale,skin,hair,emotion,t,opts={}){
+  b.group(matrix(p,[scale,scale,scale],[opts.tilt||0,opts.yaw||0,opts.roll||0]),()=>{
+   const ghost=!!opts.ghost,female=opts.gender==='female',sk=ghost?[.86,.96,1]:skin,skDark=tint(sk,.88),alpha=ghost?.82:1,fw=female?.455:.48;
+   const hairstyle=opts.hairstyle||(female?'bob':'short'),hairAlpha=ghost?.32:1;
+
+   if(!opts.noNeck){
+    b.taper([0,-.38,-.02],[0,-.66,-.03],.145,.158,sk,4,alpha);
+    b.ball([0,-.36,.02],[.17,.08,.17],skDark,4,[0,0,0],alpha);
+   }
+
+   if(female){
+    b.ball([0,.14,-.14],[.495,.42,.36],hair,2,[0,0,0],hairAlpha);
+    if(hairstyle==='bun'){
+     b.ball([.02,.46,-.38],[.24,.23,.23],hair,2,[0,0,0],hairAlpha);
+     b.ring([.02,.38,-.31],[.16,.16,.16],opts.accent||C.teal,[.6,0,0],hairAlpha);
+    }else if(hairstyle==='ponytail'){
+     b.ball([.40,.12,-.28],[.15,.36,.18],hair,2,[0,0,-.22],hairAlpha);
+     b.ball([.47,-.12,-.30],[.12,.22,.14],hair,2,[0,0,-.35],hairAlpha);
+     b.ring([.38,.28,-.26],[.12,.12,.12],opts.accent||C.teal,[0,0,.2],hairAlpha);
+    }else{
+     for(const side of[-1,1])b.ball([side*.41,-.12,-.08],[.13,.32,.25],hair,2,[0,0,side*.08],hairAlpha);
+     b.ball([0,-.26,-.24],[.38,.19,.18],hair,2,[0,0,0],hairAlpha);
+    }
+   }else{
+    b.ball([0,.16,-.14],[.485,.38,.34],hair,2,[0,0,0],hairAlpha);
+   }
+
+   b.ball([0,.03,0],[fw,.51,.42],sk,4,[0,0,0],alpha);
+   b.ball([0,-.14,.055],[fw*.91,.35,.37],sk,4,[0,0,0],alpha);
+   b.ball([0,-.39,.13],[.18,.13,.18],sk,4,[0,0,0],alpha);
+
+   for(const side of[-1,1]){
+    b.ball([side*(fw-.005),-.03,.02],[.082,.135,.082],sk,4,[0,-.15*side,side*.08],alpha);
+    if(!ghost)b.ball([side*(fw+.022),-.03,.035],[.042,.078,.042],skDark,4,[0,0,0],alpha);
+    if(female&&!ghost)b.ball([side*(fw+.015),-.15,.04],.028,C.gold,3);
+   }
+
+   b.ball([0,.37,-.05],[.49,.25,.38],hair,2,[0,0,-.03],hairAlpha);
+   if(female){
+    b.ball([-.15,.33,.275],[.255,.115,.115],hair,2,[0,0,-.18],hairAlpha);
+    b.ball([.22,.35,.245],[.185,.105,.125],hair,2,[0,0,.24],hairAlpha);
+    for(const side of[-1,1])b.ball([side*.405,.08,.09],[.072,.22,.095],hair,2,[0,0,side*.09],hairAlpha);
+   }else{
+    const sweep=hairstyle==='sidepart';
+    b.ball([sweep?-.13:0,.345,.268],[sweep?.30:.33,.112,.11],hair,2,[0,0,sweep?-.15:0],hairAlpha);
+    b.ball([.29,.36,.22],[.135,.10,.125],hair,2,[0,0,.18],hairAlpha);
+    for(const side of[-1,1])b.ball([side*.43,.09,-.01],[.045,.125,.085],hair,2,[0,0,0],hairAlpha);
+   }
+
+   if(opts.hat){
+    b.ball([0,.50,-.02],[.415,.11,.295],C.white,2);
+    b.box([0,.50,.272],[.09,.020,.016],opts.accent||C.teal);
+    b.box([0,.50,.276],[.020,.072,.016],opts.accent||C.teal);
+   }
+
+   const happy=emotion.happy||0,worry=emotion.worry||0,focus=emotion.focus||0,sad=emotion.sad||0;
+   const blink=ghost||emotion.state==='still'?1:(t%4.5>4.34?.03:1),eyeOpen=(emotion.eyeOpen??.82)*blink;
+   for(const side of[-1,1]){
+    const x=side*.175,y=.03,outer=x+side*.088,inner=x-side*.088;
+    b.ball([x,y+.022,.358],[.116,.098,.062],skDark,4,[0,0,0],alpha);
+    if(eyeOpen<.09){
+     b.line([[x-.075,y+.006,.416],[x,y-.012,.438],[x+.075,y+.006,.416]],.015,ghost?[.47,.66,.73]:[.28,.22,.20]);
+    }else{
+     b.ball([x,y,.378],[.112,.106*eyeOpen,.068],C.white,0,[0,0,0],alpha);
+     const lx=(emotion.lookX||0)*.024,ly=clamp(emotion.lookY||0,-.028*eyeOpen,.028*eyeOpen);
+     b.ball([x+lx,y-.005+ly,.432],[.056,.066*eyeOpen,.028],opts.iris||[.20,.32,.30]);
+     b.ball([x+lx,y-.005+ly,.452],[.031,.042*eyeOpen,.013],C.ink);
+     b.ball([x-.016+lx,y+.019+ly,.464],[.015,.018,.008],[1,1,1],7);
+     b.ball([x+.018+lx,y-.018+ly,.462],[.008,.009,.006],[1,1,1],7);
+    }
+    const innerY=.195+sad*.075+worry*.048-focus*.058,outerY=.195+happy*.014-sad*.02;
+    b.line([[outer,outerY,.378],[x,.212+sad*.018-focus*.014,.395],[inner,innerY,.382]],female?.016:.022,hair);
+    if(female&&!ghost){for(let k=0;k<2;k++)b.rod([outer,y+.026+eyeOpen*.024,.422],[outer+side*(.034+k*.012),y+.052+eyeOpen*.025+k*.012,.425],.008,hair);}
+    b.ball([side*.285,-.12,.332],[.082,.036,.022],C.pink,4,[0,0,side*.12],ghost?.22:.26+happy*.12);
+   }
+
+   if(opts.glasses&&!ghost){
+    for(const side of[-1,1]){
+     b.ring([side*.175,.03,.466],[.134,.134,.134],[.22,.28,.30],[PI/2,0,0]);
+     b.rod([side*.305,.03,.45],[side*.43,.04,.06],.010,[.22,.28,.30]);
+    }
+    b.rod([-.04,.035,.47],[.04,.035,.47],.012,[.22,.28,.30]);
+   }
+
+   b.taper([0,.01,.412],[0,-.082,.458],.024,.044,sk,4,alpha);
+   if(!ghost){
+    for(const side of[-1,1])b.ball([side*.034,-.094,.432],[.022,.018,.020],skDark,4,[0,0,0],alpha);
+   }
+
+   if(opts.mustache&&!ghost){
+    b.ball([-.055,-.175,.415],[.075,.028,.026],hair,2,[0,0,.22]);
+    b.ball([.055,-.175,.415],[.075,.028,.026],hair,2,[0,0,-.22]);
+   }
+
+   const mouthColor=ghost?[.40,.64,.75]:[.44,.22,.23],open=emotion.mouthOpen||0;
+   if(open>.12&&happy<.45){
+    b.ball([0,-.258,.378],[.056+open*.024,.024+open*.052,.024],C.lip,4);
+    b.ball([0,-.258,.386],[.044+open*.020,.016+open*.044,.018],mouthColor);
+    if(!ghost)b.ball([0,-.272-open*.015,.392],[.032,.012,.012],C.pink);
+   }else{
+    const width=.092+happy*.038,curve=-happy*.064+sad*.048+worry*.015,points=[];
+    for(let k=0;k<=6;k++){const q=k/3-1;const x=q*width,y=-.252+curve*(1-q*q);points.push([x,y,.422*Math.sqrt(Math.max(.15,1-(x/fw)**2-(y/.52)**2))+.010]);}
+    b.line(points,.014,mouthColor);
+    if(happy>.55){
+     b.ball([0,-.272,.374],[.082,.030,.016],mouthColor);
+     b.ball([0,-.254,.390],[.062,.011,.008],C.white);
+     b.ball([0,-.284,.382],[.045,.012,.010],C.pink);
+    }
+   }
+
+   if(opts.lazyBread&&!ghost&&happy<.4){
+    b.ball([.065,-.295,.39],[.016,.032,.014],[.48,.86,.98],6,[0,0,-.15],.85);
+   }
+   if((emotion.sweat||0)>.18&&!ghost){
+    b.ball([.385,.15,.23],[.032,.068,.026],[.42,.84,.96],0,[0,0,-.2],.78*emotion.sweat);
+   }
+  });
+ }
+
+ function patientPose(sit,breath=0,jolt=0){
+  const pelvis=[-.05,mix(1.38,1.34,sit)+breath-jolt,.30];
+  const torso=matrix(pelvis,[1,1,1],[mix(-1.36,-.04,sit),mix(PI/2,.82,sit),0]);
+  const headLocal=[0,1.02,.04];
+  const legs=[-1,1].map(side=>{
+   const z=.30+side*.20;
+   return{
+    hip:[pelvis[0]+.06,pelvis[1]-.02,z],
+    knee:[.78,1.34+sit*.04,z],
+    ankle:[1.45,1.31,z],
+    foot:[1.65,1.34,z]
+   };
+  });
+  return{sit,pelvis,torso,headLocal,head:point(torso,headLocal),legs};
+ }
+
+ function fingerThumb(b,p,skin,up,strength=1){
+  b.group(matrix(p,[1,1,1],[0,.35,up]),()=>{
+   b.ball([0,0,0],[.11,.125,.085],skin,4);
+   for(let i=0;i<4;i++)b.capsule([-.01,-.075+i*.046,.070],[.088,-.075+i*.046,.070],.023,skin,4);
+   b.capsule([-.07,.04,0],[-.095,mix(.05,.28,strength),0],.042,skin,4);
+  });
+ }
+
+ function clothedArm(b,shoulder,wristTarget,L1,L2,poleDir,sleeveCol,cuffCol,handCol,opts={}){
+  const {elbow,end}=solveIK(shoulder,wristTarget,L1,L2,poleDir);
+  b.ball(shoulder,opts.r1||.132,sleeveCol,2);
+  b.taper(shoulder,elbow,opts.r1||.126,opts.rMid||.114,sleeveCol,2);
+  b.taper(elbow,end,opts.rMid||.112,opts.r2||.098,sleeveCol,2);
+  sculptHand(b,elbow,end,handCol,cuffCol,opts);
+ }
+
+ const phaseInfo=[['TIẾP NHẬN','Kiểm tra tín hiệu','Tập trung','Mệt mỏi'],['CHUẨN BỊ','Sẵn sàng dụng cụ','Thận trọng','Lo lắng'],['CAN THIỆP','Bắt đầu hỗ trợ','Quyết tâm','Cần hỗ trợ'],['KHẨN TRƯƠNG','Phối hợp liên tục','Căng thẳng','Khó chịu'],['TĂNG CƯỜNG','Tăng nhịp hỗ trợ','Dồn sức','Rất mệt'],['QUYẾT ĐỊNH','Cố thêm chút nữa!','Không bỏ cuộc','Đang chờ bạn']];
+ const steps={cpr:['Kiểm tra phản ứng','Đặt tay vào vị trí','Ép tim đều nhịp','Đổi nhịp ép tim','Dồn sức hỗ trợ','Giữ nhịp đến giây cuối'],aed:['Kiểm tra điện tim','Chuẩn bị bản cực','Theo dõi nhịp tim','Thiết bị đang nạp','Tín hiệu sẵn sàng','Chờ bạn quyết định'],oxygen:['Quan sát nhịp thở','Chuẩn bị mặt nạ','Hỗ trợ oxy','Điều chỉnh mặt nạ','Giữ luồng khí ổn định','Tiếp tục hỗ trợ'],catheter:['Kiểm tra đường truyền','Chuẩn bị băng cố định','Nối ống hỗ trợ','Kiểm tra kết nối','Theo dõi tín hiệu','Giữ đường truyền ổn định'],bag:['Đánh giá nhịp thở','Chuẩn bị bóng bóp','Bóp bóng đều nhịp','Phối hợp cùng phụ tá','Tăng cường hỗ trợ','Giữ nhịp đến phút cuối'],nebulizer:['Quan sát hô hấp','Chuẩn bị máy khí dung','Bắt đầu tạo sương','Kiểm tra mặt nạ','Luồng sương tiếp tục','Cùng cố thêm chút nữa'],drip:['Quan sát tình trạng','Kiểm tra túi dịch','Nối đường truyền','Theo dõi từng giọt','Điều chỉnh bộ hỗ trợ','Tiếp tục theo dõi'],ecg:['Kiểm tra tình trạng','Chuẩn bị điện cực','Kết nối cảm biến','Đọc tín hiệu điện tim','Kiểm tra lại tín hiệu','Theo dõi đến giây cuối'],ultrasound:['Quan sát bệnh nhân','Chuẩn bị đầu dò','Bắt đầu quét','Di chuyển đầu dò','Kiểm tra vùng quét','Chờ kết quả của bạn'],ventilator:['Quan sát hô hấp','Chuẩn bị ống khí','Khởi động máy','Đồng bộ nhịp hỗ trợ','Giữ luồng khí đều','Duy trì hỗ trợ']};
+
+ function build(level,t,remaining,options={}){
+  const b=new Builder(),j=level.id-1,ac=hex(level.accent),soft=hex(level.soft),u=clamp(1-remaining/180000),urg=smooth(.12,1,u),phase=Math.min(5,Math.floor(u*6+1e-7));
+  const cast=window.ERCharacters.profile(level.id);
+  const cycle=options.motion??t*(1+urg*.65),active=smooth(.15,.42,u),win=options.outcome==='win',fail=options.outcome==='fail',et=options.outcomeTime||0;
+  const recover=win?smooth(.05,1.05,et):0,failed=fail?smooth(.05,.65,et):0,home=options.home;
+  const doctorFace=window.ERCharacters.expression('doctor',{urgency:urg,outcome:options.outcome,progress:win?recover:failed,home});
+  const patientFace=window.ERCharacters.expression('patient',{urgency:urg,outcome:options.outcome,progress:win?recover:failed,home});
+  const nurseFace=window.ERCharacters.expression('nurse',{urgency:urg,outcome:options.outcome,progress:win?recover:failed,home});
+  const bodyJolt=Math.pow(Math.max(0,Math.sin(cycle*6.2)),3)*(.025+urg*.035)*active*(1-recover)*(1-failed);
+  const skins=['#f1c6aa','#d9a37f','#f2d0b0','#c68e70','#f0c3a0','#d6ad8b','#f3d3b8','#b87e60','#edb99b','#dfb897'].map(hex);
+  const hairs=['#3e3434','#443632','#523f39','#2b303c','#5b4038','#4b3239','#3e3732','#38323c','#6a4439','#383c44'].map(hex);
+  const ds=skins[j],ps=skins[(j+3)%10],ns=skins[(j+6)%10],dh=hairs[j],ph=hairs[(j+4)%10],nh=hairs[(j+2)%10];
+  const breath=Math.sin(t*2.3)*(.012+urg*.012)*(1-failed),glove=[.62,.88,.84];
+
+  // 1. Cutaway Hospital Room, Window, Wall Poster, Ceiling Light & Floor Shadows
+  b.box([0,-.11,0],[3.6,.12,2.7],[.74,.85,.80],1);
+  b.box([0,1.85,-2.42],[3.60,1.85,.10],[.83,.92,.88],1);
+  b.box([-3.50,1.20,-1.1],[.08,1.2,1.3],[.75,.86,.81],1);
+  for(const x of[-2.6,-1.3,0,1.3,2.6])b.rod([x,.04,-2.29],[x,3.50,-2.29],.009,[.72,.84,.78]);
+  b.box([-1.90,2.35,-2.27],[.72,.86,.06],[.67,.80,.77]);
+  b.box([-1.90,2.35,-2.19],[.63,.76,.025],[.61,.86,.91],6);
+  b.box([-1.90,2.35,-2.12],[.023,.77,.027],C.white);
+  b.box([-1.90,2.35,-2.12],[.64,.025,.027],C.white);
+  b.box([-.35,2.65,-2.20],[.46,.55,.045],C.cream);
+  b.box([-.35,2.65,-2.13],[.23,.065,.02],ac);
+  b.box([-.35,2.65,-2.13],[.065,.23,.02],ac);
+  b.box([0,3.55,-.4],[1.7,.045,.46],C.white);
+  b.box([0,3.49,-.4],[1.5,.012,.37],[.95,1,.94],7);
+  b.ball([.35,.015,.25],[2.25,.026,1.10],[.26,.39,.36],0,[0,0,0],.16);
+  b.ball([-1.78,.018,-.06],[.58,.02,.44],[.23,.37,.33],0,[0,0,0],.15);
+  b.ball([1.08,.018,-.92],[.48,.02,.38],[.23,.37,.33],0,[0,0,0],.14);
+
+  // 2. 3D Hospital Bed, Casters, Safety Rails & Pillow
+  for(const x of[-1.20,1.65])for(const z of[-.28,.85]){
+   b.rod([x,.15,z],[x,.90,z],.055,C.metal,3);
+   b.cylinder([x,.15,z],[.12,.048,.12],C.dark,0,[PI/2,0,0]);
+   b.ball([x,.15,z+.045],[.05,.05,.015],C.metal,3);
+  }
+  b.box([.25,.84,.30],[1.88,.11,.77],C.metal,3);
+  b.ball([.25,1.02,.30],[1.9,.17,.80],C.white,2);
+  b.box([.25,1.01,.30],[1.60,.16,.68],C.white,2);
+  for(const z of[-.47,1.07]){
+   b.rod([-.3,1.13,z],[1.7,1.13,z],.038,C.metal,3);
+   for(const x of[-.3,1.7])b.rod([x,.85,z],[x,1.13,z],.038,C.metal,3);
+  }
+  b.ball([-1.03,1.22,.30],[.54,.14,.58],C.cream,2);
+
+  // 3. Rolling Medical Cart, Wall ECG Monitor & Potted Plant
+  b.box([2.25,.80,-1.12],[.54,.07,.42],C.metal,3);
+  b.box([2.25,1.34,-1.12],[.54,.06,.42],C.white);
+  for(const x of[1.80,2.68]){
+   b.rod([x,.18,-1.14],[x,1.32,-1.14],.045,C.metal,3);
+   b.ball([x,.13,-1.14],.095,C.dark);
+  }
+  b.box([1.85,2.15,-1.92],[.69,.48,.10],C.white);
+  b.box([1.85,2.15,-1.80],[.60,.38,.018],[.035,.14,.20]);
+  const ecg=[];
+  for(let k=0;k<25;k++){
+   const x=k/24,z=(k/24+t*.42*(1+urg*.6))%1;let y=0;
+   if(!fail){
+    if(z>.35&&z<.42)y=.10*(z-.35)/.07;
+    if(z>=.42&&z<.49)y=.10-(z-.42)/.07*.35;
+    if(z>=.49&&z<.54)y=-.25+(z-.49)/.05*.55;
+    if(z>=.54&&z<.61)y=.30-(z-.54)/.07*.30;
+   }
+   ecg.push([1.30+x*1.1,2.12+y,-1.765]);
+  }
+  b.line(ecg,.015,fail?[.96,.34,.38]:win?[.38,1,.62]:[.41,1,.77],7);
+  for(let k=0;k<3;k++)b.box([1.42+k*.29,1.91,-1.77],[.085,.012,.006],[.32,.62,.64],7);
+  b.cylinder([2.65,.60,-2.05],[.24,.50,.24],C.cream);
+  for(let k=0;k<6;k++){const a=k*1.4;b.ball([2.65+Math.sin(a)*.24,1.20+k*.08,-2.05+Math.cos(a)*.20],[.15,.34,.07],[.27,.59,.40],2,[0,a,.35*Math.sin(a)]);}
+
+  const iv=['catheter','drip'].includes(level.action),mask=['oxygen','bag','nebulizer','ventilator'].includes(level.action);
+  if(iv){
+   b.rod([.52,.10,-.58],[.52,3.12,-.58],.042,C.metal,3);
+   b.line([[.26,3.06,-.58],[.52,3.16,-.58],[.80,3.06,-.58]],.030,C.metal,3);
+   b.box([.68,2.68,-.58],[.21,.36,.11],C.glass,0,[0,0,0],.82);
+   b.box([.68,2.56,-.56],[.18,.20,.085],ac,0,[0,0,0],.72);
+   b.line([[.68,2.32,-.54],[.68,1.82,-.54],[.32,1.48,-.12],[-.24,1.32,.56]],.022,[.46,.78,.76]);
+   for(let k=0;k<3;k++){const d=(t*.6+k/3)%1;b.ball([.68,2.30-d*.46,-.52],.032,[.36,.84,.81],6);}
+   b.box([.60,1.94,-.52],[.18,.21,.11],C.white);
+   b.box([.60,1.96,-.40],[.13,.09,.016],[.15,.36,.40]);
+  }
+
+  // 4. Anatomically Connected 3D Patient (Pelvis, Seamless Legs, Spine, Neck, Head & Both Arms)
+  const sit=home?1:recover,rig=patientPose(sit,breath,bodyJolt),pants=[.58,.74,.76],gown=cast.patient.gender==='female'?[.90,.95,.91]:[.84,.92,.90];
+  b.ball(rig.pelvis,[.32,.21,.36],pants,2);
+  for(const leg of rig.legs){
+   b.taper(leg.hip,leg.knee,.148,.134,pants,2);
+   b.taper(leg.knee,leg.ankle,.132,.112,pants,2);
+   b.taper(leg.ankle,leg.foot,.108,.115,C.white,2);
+   b.ball(leg.foot,[.18,.11,.13],C.white,2);
+  }
+  b.group(rig.torso,()=>{
+   const width=cast.patient.gender==='female'?.30:.33;
+   b.ball([0,.04,0],[width+.01,.18,.27],gown,2);
+   b.ball([0,.34,0],[width,.38,.27],gown,2);
+   b.ball([0,.58,.08],[.15,.10,.15],tint(ps,.92),4);
+   if(cast.patient.lazyBread){
+    b.ring([0,.66,.06],[.26,.26,.26],[.88,.64,.26],[.25,0,0]);
+   }
+   // Turn lying patient's face toward camera (yaw: -0.36) so player sees both eyes, nose & mouth clearly
+   face(b,rig.headLocal,.96,ps,ph,patientFace,t,{
+    gender:cast.patient.gender,hairstyle:cast.patient.hair,glasses:cast.patient.glasses,lazyBread:cast.patient.lazyBread,
+    accent:ac,roll:.03*(1-sit),yaw:mix(-.36,.12,sit),tilt:mix(.08,-.03,sit),iris:[.20,.28,.34],frozen:options.frozen
+   });
+
+   // Connected Left & Right Shoulders + Short Gown Sleeves + Bare Forearms + Hands
+   // When lying down (sit=0): elbows rest on mattress (z=.02), hands rest on abdomen/blanket (z=.15)
+   // When sitting up (sit=1): right arm raises out to the side with a clear thumbs-up!
+   const gesture=smooth(.18,.88,sit);
+   const rShoulder=[-.31,.48,.01];
+   const rElbow=vmix([-.36,.15,.02],[-.48,.26,.16],gesture);
+   const rWrist=vmix([-.24,-.06,.15],[-.56,.64,.34],gesture);
+   const rCuff=vmix(rShoulder,rElbow,.48);
+   b.taper(rShoulder,rCuff,.118,.108,gown,2);
+   b.taper(rCuff,rElbow,.092,.086,ps,4);
+   b.taper(rElbow,rWrist,.084,.074,ps,4);
+   if(gesture>.15){
+    fingerThumb(b,rWrist,ps,Math.sin(t*4.8)*.08*gesture,gesture);
+   }else{
+    sculptHand(b,rElbow,rWrist,ps,null,{scale:.88,curl:.25});
+   }
+
+   const lShoulder=[.31,.48,.01];
+   const lElbow=vmix([.35,.15,.02],[.38,.18,.14],sit);
+   const lWrist=vmix([.24,-.06,.14],[.28,.04,.28],sit);
+   const lCuff=vmix(lShoulder,lElbow,.48);
+   b.taper(lShoulder,lCuff,.118,.108,gown,2);
+   b.taper(lCuff,lElbow,.092,.086,ps,4);
+   b.taper(lElbow,lWrist,.084,.074,ps,4);
+   sculptHand(b,lElbow,lWrist,ps,null,{scale:.88,left:true,curl:.25});
+  });
+
+  // 5. Sculpted 3D Blanket with White Top-Sheet Cuff
+  const cloth={x:mix(.78,1.08,sit),y:mix(1.36,1.32,sit)+breath,z:mix(.30,-.18,sit),rx:mix(.98,.78,sit),ry:mix(.28,.12,sit),rz:mix(.68,.24,sit)};
+  b.ball([cloth.x,cloth.y,cloth.z],[cloth.rx,cloth.ry,cloth.rz],ac,2);
+  if(sit<.6){
+   b.ball([cloth.x-cloth.rx*.86,cloth.y+.01,cloth.z],[.16,cloth.ry*.96,cloth.rz*.97],C.white,2,[0,0,0],1-sit);
+  }
+  for(let k=0;k<3;k++){
+   const z=cloth.z+(k-1)*cloth.rz*.52;
+   b.line([[cloth.x-cloth.rx*.70,cloth.y+cloth.ry*.62,z],[cloth.x,cloth.y+cloth.ry*.96,z],[cloth.x+cloth.rx*.70,cloth.y+cloth.ry*.62,z]],.011,soft,2);
+  }
+
+  // Medical Attachments on Patient
+  if(iv&&!win)b.box([-.24,1.32,.56],[.10,.036,.064],C.cream,2);
+  if(mask&&!win){
+   const mouth=point(rig.torso,[-.14,.84,.38]);
+   b.ball(mouth,[.17,.16,.12],C.glass,0,[0,0,-.12],.72);
+   b.line([vadd(mouth,[.05,-.04,.06]),[-.35,1.42,.88],[.45,1.28,1.08],[1.75,1.30,.45],[2.22,1.46,-.74]],.038,[.52,.84,.83]);
+  }
+  if(level.action==='aed'||level.action==='ecg'){
+   for(let k=0;k<3;k++){
+    const p=point(rig.torso,[-.12+k*.12,.38+(k%2)*.08,.28]);
+    b.ball(p,[.085,.020,.075],k%2?C.gold:soft);
+    b.line([p,[.7,1.5,-.2],[1.6,1.65,-1.0],[1.80,1.80,-1.80]],.013,k%2?[.82,.72,.44]:[.44,.7,.69]);
+   }
+  }
+  if(['aed','bag','nebulizer','ventilator','ultrasound'].includes(level.action)){
+   b.box([2.24,1.53,-1.12],[.44,.23,.30],C.white);
+   b.box([2.24,1.57,-.80],[.31,.13,.018],[.12,.27,.34]);
+   for(let k=0;k<3;k++)b.ball([1.99+k*.22,1.41,-.78],.043,k%2?C.gold:ac,6);
+  }
+  if(level.action==='oxygen'){
+   b.cylinder([2.48,.75,.15],[.21,.62,.21],ac);
+   b.ball([2.48,1.36,.15],[.21,.15,.21],C.white);
+   b.rod([2.48,1.45,.15],[2.48,1.61,.15],.04,C.metal,3);
+  }
+
+  // 6. Anatomically Connected 3D Main Doctor
+  const bounce=active*Math.pow(Math.max(0,Math.sin(cycle*6.2)),2)*(.038+urg*.068)*(1-recover)*(1-failed);
+  const lean=active*(.10+urg*.09)*(1-recover)*(1-failed);
+  const docBase=[-1.74,0,-.06];
+  b.group(matrix(docBase,[1,1,1],[0,.24,0]),()=>{
+   b.ball([0,1.06,0],[.34,.18,.24],[.30,.46,.55],2);
+   for(const x of[-.18,.18]){
+    b.taper([x,1.04,0],[x,.58,.03],.142,.128,[.30,.46,.55],2);
+    b.taper([x,.58,.03],[x,.17,0],.126,.112,[.30,.46,.55],2);
+    b.ball([x,.13,.09],[.15,.11,.25],C.dark);
+   }
+  });
+  const docTorso=matrix([docBase[0]+lean*.25,1.44-bounce,docBase[2]+lean*.45],[1,1,1],[lean*.28,.32,-lean*.22]);
+  b.group(docTorso,()=>{
+   b.ball([0,.04,0],[.38,.56,.27],C.white,2);
+   b.cylinder([0,-.28,0],[.40,.24,.28],C.white,2);
+   b.box([0,.02,.255],[.14,.42,.02],ac,2);
+   b.line([[-.11,.44,.23],[-.18,.16,.265],[-.08,-.12,.27]],.026,C.white,2);
+   b.line([[.11,.44,.23],[.18,.16,.265],[.08,-.12,.27]],.026,C.white,2);
+   b.box([-.21,-.18,.25],[.10,.11,.03],C.white,2);
+   b.box([.22,.10,.265],[.095,.12,.028],ac);
+   b.box([.22,.15,.295],[.07,.025,.006],C.white);
+   b.line([[-.17,.44,.21],[-.25,.20,.29],[-.15,-.03,.31]],.021,C.dark,3);
+   b.line([[.17,.44,.21],[.25,.20,.29],[.15,-.03,.31]],.021,C.dark,3);
+   b.ball([.15,-.05,.33],.068,C.metal,3);
+   face(b,[0,.98,.04],1.10,ds,dh,doctorFace,t,{
+    gender:cast.doctor.gender,hairstyle:cast.doctor.hair,hat:true,glasses:cast.doctor.glasses,mustache:cast.doctor.mustache,
+    accent:ac,yaw:.12+active*.06,tilt:lean*.18+failed*.10,roll:Math.sin(t*.8)*.018+failed*.025,iris:[.19,.32,.27],frozen:options.frozen
+   });
+  });
+
+  const docShoulderR=point(docTorso,[-.36,.36,.04]);
+  const docShoulderL=point(docTorso,[.36,.36,.04]);
+  let hand=[-.38,1.58-bodyJolt,.44],hand2=[-.52,1.59-bodyJolt,.48];
+  const prepare=smooth(.06,.26,u),prepWave=Math.sin(cycle*2)*.06;
+  if(active<.75){
+   hand=[mix(-1.18,-.38,prepare),mix(1.58,1.58-bodyJolt,active),mix(.22,.44,prepare)];
+   hand2=[mix(-1.38,-.52,prepare),1.52+prepWave*(1-active),.28+prepare*.20];
+  }
+  const routine=Math.sin(cycle*5.7),compression=Math.pow(Math.max(0,routine),2)*active;
+  if(level.action==='cpr'){hand[1]-=compression*(.11+urg*.07);hand2=[hand[0]-.06,hand[1]+.05,hand[2]+.03];}
+  if(['oxygen','nebulizer','ventilator'].includes(level.action)){hand=[-.94,1.62+prepWave*.18,.62];hand2=[-.68,1.44,.64];}
+  if(level.action==='bag'){
+   hand=[-.62,1.58,.74];hand2=[-.96,1.62,.64];
+   b.ball([-.64,1.57,.76],[.25*(1-compression*.22),.14*(1+compression*.1),.14],ac,0);
+   b.line([[-.85,1.57,.76],[-1.00,1.56,.68]],.038,C.glass);
+  }
+  if(iv){hand=[-.28,1.38+routine*.008,.60];hand2=[-.44,1.42,.64];}
+  if(level.action==='ultrasound'){
+   hand=[-.05+Math.sin(cycle*1.8)*.28*active,1.54,.62];hand2=[-.48,1.44,.72];
+   b.ball(hand,[.095,.075,.14],C.white);
+   b.line([hand,[1.0,1.5,.95],[1.70,1.31,.7],[2.24,1.49,-.78]],.024,C.dark);
+  }
+  if(level.action==='ecg'){hand=[-.32+Math.sin(cycle*1.4)*.14,1.54,.28];hand2=[-.52,1.48,.52];}
+  if(level.action==='cpr'&&active>.35&&!win&&!fail){
+   const impact=Math.pow(Math.max(0,Math.sin(cycle*6.2)),4);
+   b.ring([-.32,1.52,.37],[.15+impact*.11,.15+impact*.11,.15+impact*.11],[.42,.92,.83],[0,0,0],impact*.62);
+  }
+  if(win){
+   hand=vmix(hand,[-1.18,1.62,.32],recover);
+   hand2=vmix(hand2,[-1.52,1.58,.36],recover);
+  }
+  if(fail){hand[1]+=.10*failed;hand2[1]+=.08*failed;}
+
+  clothedArm(b,docShoulderL,hand,.52,.50,[.1,-1,.65],C.white,ac,glove,{left:true,curl:.22});
+  clothedArm(b,docShoulderR,hand2,.52,.50,[-.25,-1,.65],C.white,ac,glove,{left:false,curl:.22});
+
+  // 7. Anatomically Connected 3D Assistant Nurse (Positioned clearly behind the bed at x=1.08, z=-0.92)
+  const nurseSway=Math.sin(t*2.4)*.022*(1-failed);
+  const nurseBase=[1.08,0,-.92];
+  b.group(matrix(nurseBase,[.95,.95,.95],[0,-.20,0]),()=>{
+   b.ball([0,1.04,0],[.32,.17,.22],[.34,.50,.56],2);
+   for(const x of[-.17,.17]){
+    b.taper([x,1.02,0],[x,.56,.02],.132,.118,[.34,.50,.56],2);
+    b.taper([x,.56,.02],[x,.16,0],.116,.104,[.34,.50,.56],2);
+    b.ball([x,.12,.08],[.14,.10,.23],C.dark);
+   }
+  });
+  const nurseTorso=matrix([nurseBase[0],1.36+nurseSway,nurseBase[2]],[.95,.95,.95],[0,-.20,nurseSway*.6]);
+  b.group(nurseTorso,()=>{
+   b.ball([0,.04,0],[.35,.52,.25],C.white,2);
+   b.cylinder([0,-.24,0],[.37,.22,.26],C.white,2);
+   b.box([0,.10,.235],[.14,.32,.02],ac,2);
+   b.box([0,-.10,.245],[.35,.035,.02],ac,2);
+   face(b,[0,.94,.04],1.02,ns,nh,nurseFace,t,{
+    gender:cast.nurse.gender,hairstyle:cast.nurse.hair,hat:true,accent:ac,
+    yaw:-.12,tilt:win?-.08:fail?.12:.03,roll:Math.sin(t*1.5)*.02,iris:[.22,.28,.32],frozen:options.frozen
+   });
+  });
+  const nShoulderL=point(nurseTorso,[.34,.34,.04]);
+  const nShoulderR=point(nurseTorso,[-.34,.34,.04]);
+  let nHandL=point(nurseTorso,[.24,-.02,.38]);
+  let nHandR=point(nurseTorso,[-.16,.06+.04*Math.sin(t*4.2),.38]);
+  if(win){
+   nHandL=vmix(nHandL,point(nurseTorso,[.50,.92,.28]),recover);
+   nHandR=vmix(nHandR,point(nurseTorso,[-.50,.92,.28]),recover);
+  }else if(fail){
+   nHandL=vmix(nHandL,point(nurseTorso,[.26,.68,.36]),failed);
+   nHandR=vmix(nHandR,point(nurseTorso,[-.26,.68,.36]),failed);
+  }
+  clothedArm(b,nShoulderL,nHandL,.43,.41,[.3,-1,.5],C.white,ac,ns,{scale:.86,left:true});
+  clothedArm(b,nShoulderR,nHandR,.43,.41,[-.3,-1,.5],C.white,ac,ns,{scale:.86,left:false});
+  if(!win){
+   b.group(matrix(vadd(nHandL,[-.04,.06,.06]),[.9,.9,.9],[-.35,-.22,-.12]),()=>{
+    b.box([0,0,0],[.17,.22,.018],[.46,.72,.68],2);
+    b.box([0,.01,.02],[.135,.175,.006],C.white);
+    b.box([0,.19,.022],[.06,.025,.012],C.metal,3);
+    for(let k=0;k<3;k++)b.box([-.02,.08-k*.055,.028],[.085,.008,.004],ac);
+   });
+  }
+
+  if(level.action==='aed'&&active>.2&&!win&&!fail){
+   const pulse=Math.pow(Math.max(0,Math.sin(cycle*3.3)),9)*active;
+   b.ring([-.12,1.52,.30],[.30+pulse*.15,.30+pulse*.15,.30+pulse*.15],C.gold,[0,0,0],pulse*.8);
+  }
+  if(level.action==='nebulizer'&&!win&&!fail){
+   for(let k=0;k<6;k++){
+    const z=(t*.55+k/6)%1;
+    b.ball([-.96+z*.22,1.65+z*.55,.72],[.10+z*.15,.09+z*.16,.10],C.white,6,[0,0,0],(1-z)*.22*prepare);
+   }
+  }
+  if(level.action==='ventilator'){
+   const v=Math.sin(cycle*2.4);
+   b.box([2.24,1.56,-.74],[.22,.10*(1+v*.20),.03],ac,6);
+  }
+
+  // 8. Expressive 3D Chibi Virus Actors (Hovering in upper arc above bed so they NEVER block faces!)
+  const vAnchors=[[-.58,2.92,-.65],[.02,3.04,-.75],[.58,2.88,-.72]];
+  for(let i=0;i<3;i++){
+   const a=t*1.4+i*2.1,away=win?smooth(0,.85,et)*2.8:0;
+   const [ax,ay,az]=vAnchors[i];
+   const x=ax+Math.sin(a)*.14+Math.cos(i*2)*away;
+   const y=ay+Math.cos(a*1.1)*.12-urg*.18+away*.55;
+   const z=az+Math.sin(a*.8)*.10;
+   if(win&&et>.95)continue;
+   const col=i===0?[.66,.49,.83]:i===1?[.88,.47,.57]:[.34,.70,.63],size=.20*(1+urg*.15)*(win?1-smooth(.35,.95,et):1);
+   b.ball([x,y,z],[size,size,size],col);
+   for(let k=0;k<8;k++){
+    const ang=k/8*PI*2;
+    b.rod([x+Math.cos(ang)*size*.78,y+Math.sin(ang)*size*.78,z],[x+Math.cos(ang)*size*1.32,y+Math.sin(ang)*size*1.32,z],.021,col);
+    b.ball([x+Math.cos(ang)*size*1.38,y+Math.sin(ang)*size*1.38,z],.034,col);
+   }
+   for(const s of[-1,1]){
+    b.ball([x+s*.068,y+.028,z+size*.89],[.056,.062,.028],C.white);
+    b.ball([x+s*.066,y+.020,z+size*1.02],[.025,.032,.015],C.ink);
+    b.rod([x+s*.02,y+.085,z+size*.92],[x+s*.105,y+.115,z+size*.88],.012,C.ink);
+   }
+   b.ball([x,y-.055,z+size*.92],[.052,.026,.016],C.ink);
+  }
+
+  // 9. Win Confetti Sparkles & Fail Ascending Angel Soul
+  if(win){
+   for(let k=0;k<9;k++){
+    const q=(et*1.0+k*.13)%1,ang=k*2.4;
+    b.ball([-.1+Math.cos(ang)*q*1.9,1.8+q*1.8,.7+Math.sin(ang)*q*.8],.03,[.55,.9,.7],7,[0,0,0],(1-q)*.78);
+   }
+  }
+  if(fail&&et>.08&&et<3.8){
+   const rise=smooth(.08,3.6,et)*3.0,fade=1-smooth(2.8,3.8,et),gx=-.95+Math.sin(et*4)*.08,gy=1.65+rise,gz=.54;
+   b.group(matrix([gx,gy,gz],[.72,.72,.72],[0,.22,Math.sin(et*3)*.06]),()=>{
+    b.ball([0,-.34,0],[.35,.48,.25],[.84,.96,1],6,[0,0,0],.68*fade);
+    face(b,[0,.28,0],.76,ps,ph,window.ERCharacters.expression('soul'),t,{ghost:true,gender:cast.patient.gender,hairstyle:cast.patient.hair,noNeck:true});
+    for(const side of[-1,1]){
+     b.ball([side*.48,-.12,-.04],[.36,.17,.075],C.white,6,[0,0,side*(.35+Math.sin(et*12)*.15)],.82*fade);
+     b.ball([side*.35,-.22,0],[.22,.14,.065],C.white,6,[0,0,side*.3],.76*fade);
+    }
+    b.ring([0,.96,0],[.36,.36,.36],C.gold,[0,0,0],fade);
+    b.ring([0,.97,0],[.42,.42,.42],[1,.89,.51],[0,0,0],fade*.22);
+   });
+   for(let k=0;k<4;k++)b.ball([gx+Math.sin(k*2.2)*.45,gy-.4-(et*.7+k*.24)%1,gz],.025,[1,.82,.42],7,[0,0,0],.65*fade);
+  }
+  return {items:b.items,urgency:urg,phase,step:steps[level.action][phase],info:phaseInfo[phase],rig,cast,expressions:{doctor:doctorFace,patient:patientFace,nurse:nurseFace}};
+ }
+
+ function camera(aspect,urg=0,win=0,t=0,reduced=false,home=false,close=0){
+  const baseW=aspect>1.8?7.5:aspect>1.1?6.6:6.75;
+  const width=mix(baseW,4.15,close),hh=width/aspect/2,zoom=1-urg*.028-win*.038;
+  const shake=reduced?0:Math.max(0,urg-.75)*.022,eye=[3.75+Math.sin(t*27)*shake,4.48+Math.cos(t*32)*shake,9.65];
+  const target=[mix(.10,-.72,close),home?1.58:mix(1.72,1.88,close),mix(-.08,.28,close)];
+  const view=lookAt(eye,target),projection=ortho(-width/2*zoom,width/2*zoom,-hh*zoom,hh*zoom,.1,35);
+  return {eye,vp:mm(projection,view)};
+ }
+
+ class Renderer{
+  constructor(canvas){
+   this.canvas=canvas;
+   this.gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power'});
+   if(!this.gl)throw Error('No WebGL');
+   const g=this.gl;
+   const shader=(type,src)=>{const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));return s;};
+   this.program=g.createProgram();
+   g.attachShader(this.program,shader(g.VERTEX_SHADER,VS));
+   g.attachShader(this.program,shader(g.FRAGMENT_SHADER,FS));
+   g.linkProgram(this.program);
+   if(!g.getProgramParameter(this.program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(this.program));
+   this.a={};for(const name of['aPosition','aNormal','aUV'])this.a[name]=g.getAttribLocation(this.program,name);
+   this.u={};for(const name of['uModel','uVP','uNormal','uColor','uEye','uAlpha','uKind','uUrgency'])this.u[name]=g.getUniformLocation(this.program,name);
+   this.mesh={};
+   for(const[name,m]of Object.entries(meshes)){
+    const buffers={count:m.ix.length};
+    for(const[k,key]of[['p','aPosition'],['n','aNormal'],['uv','aUV']]){
+     const buf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(m[k]),g.STATIC_DRAW);buffers[key]=buf;
+    }
+    buffers.index=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,buffers.index);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(m.ix),g.STATIC_DRAW);
+    this.mesh[name]=buffers;
+   }
+   g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
+   g.clearColor(.86,.94,.91,1);this.lastMesh='';
+  }
+  resize(){
+   const c=this.canvas,r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.75);
+   const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+   if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+   return w/h;
+  }
+  render(scene,cam){
+   const g=this.gl,c=this.canvas;
+   g.viewport(0,0,c.width,c.height);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+   g.useProgram(this.program);g.uniformMatrix4fv(this.u.uVP,false,cam.vp);g.uniform3fv(this.u.uEye,cam.eye);g.uniform1f(this.u.uUrgency,scene.urgency);
+   this.lastMesh='';
+   const opaque=scene.items.filter(x=>x.alpha>=.995);
+   const trans=scene.items.filter(x=>x.alpha<.995&&x.alpha>.004).sort((a,b)=>Math.hypot(b.m[12]-cam.eye[0],b.m[13]-cam.eye[1],b.m[14]-cam.eye[2])-Math.hypot(a.m[12]-cam.eye[0],a.m[13]-cam.eye[1],a.m[14]-cam.eye[2]));
+   for(const pass of[opaque,trans]){
+    g.depthMask(pass===opaque);
+    for(const o of pass){
+     const m=this.mesh[o.mesh];
+     if(o.mesh!==this.lastMesh){
+      for(const[name,size]of[['aPosition',3],['aNormal',3],['aUV',2]]){
+       g.bindBuffer(g.ARRAY_BUFFER,m[name]);g.enableVertexAttribArray(this.a[name]);g.vertexAttribPointer(this.a[name],size,g.FLOAT,false,0,0);
+      }
+      g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,m.index);this.lastMesh=o.mesh;
+     }
+     g.uniformMatrix4fv(this.u.uModel,false,o.m);g.uniformMatrix3fv(this.u.uNormal,false,normalMatrix(o.m));
+     g.uniform3fv(this.u.uColor,o.c);g.uniform1f(this.u.uAlpha,o.alpha);g.uniform1f(this.u.uKind,o.kind);
+     g.drawElements(g.TRIANGLES,m.count,g.UNSIGNED_SHORT,0);
+    }
+   }
+   g.depthMask(true);
+  }
+  destroy(){
+   const g=this.gl;
+   for(const m of Object.values(this.mesh))for(const[k,v]of Object.entries(m))if(k!=='count')g.deleteBuffer(v);
+   g.deleteProgram(this.program);g.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+ }
+
+ const instances=new Map(),fallbacks=new Map();
+ function mount(name,host,level,home=false){
+  fallbacks.set(name,{host,level,home,outcome:null});
+  host.classList.remove('close-up');
+  if(instances.has(name)){instances.get(name).renderer.destroy();instances.delete(name);}
+  const canvas=document.createElement('canvas');canvas.className='hospital-canvas';canvas.setAttribute('aria-hidden','true');
+  try{
+   const renderer=new Renderer(canvas);host.appendChild(canvas);host.classList.add('has-3d');
+   instances.set(name,{renderer,level,home,time:0,motion:0,last:0,outcome:null,outcomeTime:0,close:0,closeBlend:0});
+   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(instances.get(name)?.renderer===renderer){host.classList.remove('has-3d');instances.delete(name);}});
+   return true;
+  }catch(_){
+   canvas.remove();host.classList.remove('has-3d');return false;
+  }
+ }
+ function frame(now,state){
+  const name=state.screen==='home'?'home':'play',s=instances.get(name);
+  if(!s)return;
+  if(!s.home){
+   const card=document.getElementById('stageCard');
+   const domOut=card?.classList.contains('is-win')?'win':card?.classList.contains('is-fail')?'fail':null;
+   if(domOut&&domOut!==s.outcome){s.outcome=domOut;s.outcomeTime=0;}
+  }
+  const dt=Math.min(.08,s.last?(now-s.last)/1000:.016);s.last=now;
+  if(!state.paused){
+   s.time+=dt;
+   s.motion+=dt*(1+smooth(.12,1,1-state.remaining/180000)*.65);
+   if(s.outcome)s.outcomeTime+=dt;
+  }
+  const scene=build(s.level,s.time,s.home?180000:state.remaining,{home:s.home,motion:s.motion,outcome:s.outcome,outcomeTime:s.outcomeTime,frozen:state.paused});
+  s.closeBlend=mix(s.closeBlend,s.close,1-Math.exp(-dt*6));
+  const aspect=s.renderer.resize(),win=s.outcome==='win'?smooth(0,1,s.outcomeTime):0;
+  s.renderer.render(scene,camera(aspect,s.home?0:scene.urgency,win,s.time,false,s.home,s.closeBlend));
+ }
+ function outcome(ok){
+  const f=fallbacks.get('play');if(f)f.outcome=ok?'win':'fail';
+  const s=instances.get('play');if(s){s.outcome=ok?'win':'fail';s.outcomeTime=0;}
+ }
+ window.Hospital3D={
+  mount,frame,outcome,
+  zoom(){
+   const s=instances.get('play');
+   if(!s){const card=document.getElementById('stageCard');return card?card.classList.toggle('is-closeup'):false;}
+   s.close=s.close>.5?0:1;
+   const card=document.getElementById('stageCard');if(card)card.classList.toggle('is-closeup',s.close===1);
+   return s.close===1;
+  }
+ };
+})();
 
 /* Trạm cấp cứu Hán ngữ — offline game engine. */
 (() => {
@@ -653,16 +1657,54 @@ function setSceneView(){
   $('answerHint').innerHTML=state.selected<0?'Chọn một nhận định đúng.<br><span class="keyboard-only">Phím 1–4 / A–D · Enter xác nhận</span>':`Đã chọn <strong>${letters[state.selected]}</strong>.<br><span>Bấm xác nhận để cứu chữa.</span>`;
   requestAnimationFrame(checkScroll);
  }
+ function paintSteps(forceStep=null){
+  const l=levels[state.index];if(!l)return;
+  const steps=CLINICAL_STEPS[l.action]||CLINICAL_STEPS.cpr;
+  let idx=0;
+  if(forceStep==='win')idx=5;
+  else if(forceStep==='fail')idx=4;
+  else if(state.selected>=0)idx=4;
+  else{
+   const elapsed=(duration-state.remaining)/1000;
+   idx=elapsed<12?0:elapsed<28?1:elapsed<50?2:3;
+  }
+  $('stepPhase').textContent=forceStep==='fail'?'CẢNH BÁO':STEP_PHASES[idx];
+  $('stepCount').textContent=`${idx+1} / 6`;
+  $('stepAction').textContent=forceStep==='fail'?'Đường điện tim phẳng · Cần cấp cứu lại':steps[idx];
+  [...$('stepBars').children].forEach((bar,k)=>{
+   bar.className=k<idx?'done':k===idx?'active':'';
+  });
+  if(forceStep==='win'){
+   $('doctorMood').textContent='Phấn khởi!';$('vitalText').textContent='Hồi phục tốt!';
+  }else if(forceStep==='fail'){
+   $('doctorMood').textContent='Hốt hoảng!';$('vitalText').textContent='Hồn bay lên!';
+  }else{
+   const sec=Math.ceil(state.remaining/1000);
+   $('doctorMood').textContent=sec<=20?'Khẩn trương!':state.selected>=0?'Sẵn sàng xác nhận':'Tập trung';
+   $('vitalText').textContent=sec<=20?'Nguy kịch':state.selected>=0?'Đang chờ lệnh':'Mệt mỏi';
+  }
+ }
+ let bubbleTimer=0;
+ function showBubble(actor){
+  const list=CHAR_QUOTES[actor];if(!list)return;
+  const [cn,vn]=list[Math.floor(Math.random()*list.length)];
+  const b=$('sceneBubble');if(!b)return;
+  clearTimeout(bubbleTimer);
+  b.innerHTML=`<b lang="zh-CN">${esc(cn)}</b><span>${esc(vn)}</span>`;
+  b.hidden=false;
+  bubbleTimer=setTimeout(()=>{b.hidden=true;},2400);
+ }
  function selectOption(i){
   if(state.phase!=='playing'||state.paused||state.modal)return;
   if(performance.now()>=state.deadline){resolve('timeout');return;}
   state.selected=i;sound('tap');
   $('options').querySelectorAll('[data-option]').forEach(b=>{const selected=Number(b.dataset.option)===i;b.classList.toggle('selected',selected);b.setAttribute('aria-checked',String(selected));});
   $('confirmBtn').disabled=false;$('answerHint').innerHTML=`Đã chọn <strong>${letters[i]}</strong>.<br><span>Bấm xác nhận để cứu chữa.</span>`;
-  saveSession();
+  paintSteps();saveSession();
  }
  function startTick(){
-  if(!tickFrame&&state.phase==='playing'&&!state.paused)tickFrame=requestAnimationFrame(tick);
+  const need3D=state.screen==='home'||((state.phase==='playing'||state.phase==='settling'||state.phase==='result')&&!state.paused&&!state.modal);
+  if(!tickFrame&&need3D)tickFrame=requestAnimationFrame(tick);
  }
  function stopTick(){
   if(tickFrame){cancelAnimationFrame(tickFrame);tickFrame=0;}
@@ -680,14 +1722,18 @@ function setSceneView(){
   document.documentElement.style.setProperty('--accent',l.accent);document.documentElement.style.setProperty('--soft',l.soft);
   document.body.classList.remove('paused','critical','urgent');
   $('levelCounter').textContent=`CA ${String(i+1).padStart(2,'0')} / 10`;$('scoreCounter').textContent=score();
-  $('stageCard').classList.remove('is-win','is-fail');$('sceneHost').innerHTML=drawScene(l);setSceneView();
-  $('doctorTag').innerHTML=`ĐỘI CỨU HỘ<strong>${esc(l.doctor)}</strong>`;$('patientName').textContent=l.patient;
+  $('stageCard').classList.remove('is-win','is-fail','is-closeup');$('sceneHost').innerHTML=drawScene(l);setSceneView();window.Hospital3D?.mount('play',$('sceneHost'),l);if($('zoomBtn')){$('zoomBtn').setAttribute('aria-pressed','false');$('zoomLabel').textContent='Cận cảnh';}
+  if($('sceneBubble'))$('sceneBubble').hidden=true;
+  $('doctorRole').textContent=DOC_FEMALE[i]?'NỮ BÁC SĨ':'NAM BÁC SĨ';
+  $('doctorName').textContent=l.doctor;
+  $('patientSub').textContent=`BN ${l.patient} · ${PAT_FEMALE[i]?'Nữ':'Nam'}`;
+  $('patientName').textContent=l.patient;
   $('procedureSymbol').textContent=l.procedure;$('procedureName').textContent=l.method;
-  $('procedureDetail').textContent='Chọn đúng để hoàn tất can thiệp.';$('sceneStatus').textContent='Đang cấp cứu';$('vitalText').textContent='Đang được hỗ trợ';
+  $('procedureDetail').textContent='Chọn đúng để hoàn tất can thiệp.';$('sceneStatus').textContent='Đang cấp cứu';
   $('readingLabel').textContent=`CA ${String(i+1).padStart(2,'0')} · ${l.vn}`;
   $('passage').innerHTML=l.text.map(s=>`<p>${esc(s)}</p>`).join('');$('passage').scrollTop=0;
   $('caseMode').textContent=saved.records[i]?'Lượt ôn lại':'Lượt đầu';
-  $('clockCaption').textContent='THỜI GIAN CỨU HỘ · 180 GIÂY';renderDots();renderOptions();paintClock();paintViruses();saveSession();
+  $('clockCaption').textContent='THỜI GIAN CỨU HỘ · 180 GIÂY';renderDots();renderOptions();paintClock();paintSteps();paintViruses();saveSession();
   unlockAudio();syncBGM();startTick();
   announce(`Ca ${i+1}. ${l.vn}. Có 3 phút để đọc và chọn một đáp án đúng.`);
  }
@@ -697,6 +1743,7 @@ function setSceneView(){
   if(sec!==lastSecond){
    lastSecond=sec;$('clockText').textContent=timeText(ms);$('timeProgress').setAttribute('aria-valuenow',String(sec));
    document.body.classList.toggle('urgent',sec<=60&&sec>20);document.body.classList.toggle('critical',sec<=20);
+   if(state.phase==='playing')paintSteps();
    if(sec===60||sec===20)announce(`Còn ${sec} giây.`);
    if(sec<=20&&sec>0&&state.phase==='playing'&&!state.paused&&sec!==lastBeat){lastBeat=sec;tone(245,.075,0,.055);tone(200,.09,.11,.045);}
   }
@@ -704,7 +1751,7 @@ function setSceneView(){
  function paintViruses(){
   if(reduced)return;
   const p=1-state.remaining/duration;
-  const paths=[[372,206,314,248,1],[594,176,436,238,.76],[375,434,334,386,.70]];
+  const paths=[[274,186,238,225,1],[356,174,296,218,.86],[448,212,356,252,.92]];
   $('sceneHost').querySelectorAll('.virus').forEach((v,i)=>{const [x,y,tx,ty,s]=paths[i];v.setAttribute('transform',`translate(${(x+(tx-x)*p).toFixed(1)} ${(y+(ty-y)*p).toFixed(1)}) scale(${s})`);});
  }
  function tick(t){
@@ -714,8 +1761,9 @@ function setSceneView(){
    if(t-lastVirus>90){paintViruses();lastVirus=t;}
    if(state.remaining<=0){resolve('timeout');return;}
    if(t-lastSave>1800){saveSession();lastSave=t;}
-   startTick();
   }
+  window.Hospital3D?.frame(t,state);
+  startTick();
  }
  function freeze(){
   if(state.phase!=='playing'||state.paused)return;
@@ -779,13 +1827,14 @@ function setSceneView(){
   r.attempts++;r.cleared=r.cleared||correct;r.bestRemaining=correct?Math.max(r.bestRemaining,state.remaining):r.bestRemaining;r.last=correct?'correct':kind==='timeout'?'timeout':'wrong';
   saved.records[state.index]=r;delete saved.sessions[state.index];persist();renderDots();$('scoreCounter').textContent=score();
   $('confirmBtn').disabled=true;$('options').querySelectorAll('button').forEach(b=>b.disabled=true);
-  $('stageCard').classList.add(correct?'is-win':'is-fail');
-  $('sceneStatus').textContent=correct?'Đã hồi phục':'Ngưng tim · Hồn bay';$('vitalText').textContent=correct?'Ngồi dậy · Tuyệt vời!':'Đường điện tim phẳng';
+  $('stageCard').classList.add(correct?'is-win':'is-fail');window.Hospital3D?.outcome(correct);startTick();
+  $('sceneStatus').textContent=correct?'Đã hồi phục':'Ngưng tim · Hồn bay';
+  paintSteps(correct?'win':'fail');
   $('procedureDetail').textContent=correct?'Can thiệp hoàn tất. Mọi người đang hò reo chúc mừng!':'Bíp dài! Đường điện tim phẳng lặng. Thử lại nhé.';
   $('clockCaption').textContent=kind==='timeout'?'HẾT THỜI GIAN':correct?'CỨU CHỮA THÀNH CÔNG':'CÙNG XEM LẠI ĐÁP ÁN';
   sound(correct?'win':'wrong');if(correct)confetti();
   announce(correct?'Đúng rồi! Bệnh nhân ngồi dậy và mọi người hò reo chúc mừng.':kind==='timeout'?'Hết thời gian. Máy điện tim báo phẳng và hồn bệnh nhân bay lên.':'Câu trả lời chưa đúng. Máy điện tim báo phẳng và hồn bệnh nhân bay lên.');
-  settleTimer=setTimeout(()=>{bgmDucked=false;state.phase='result';showResult({correct,kind,first});},reduced?150:(correct?2500:3100));
+  settleTimer=setTimeout(()=>{bgmDucked=false;state.phase='result';showResult({correct,kind,first});},correct?3200:3800);
  }
  function showResult({correct,kind,first}){
   const l=levels[state.index],head=correct?'Một ca đã hồi phục!':kind==='timeout'?'Hết giờ, cùng đọc lại nhé.':'Chưa đúng, mình thử lại nhé.';
@@ -808,7 +1857,7 @@ function setSceneView(){
  function showHome(){
   clearTimeout(settleTimer);stopTick();saveSession();closeModal(false);bgmDucked=false;state.phase='idle';state.screen='home';state.paused=false;state.queue=null;
   $('play').hidden=true;$('home').hidden=false;$('headerStatus').hidden=true;$('pauseBtn').hidden=true;document.body.classList.remove('paused','urgent','critical');
-  document.documentElement.style.setProperty('--accent','#18a993');document.documentElement.style.setProperty('--soft','#dff6ef');refreshHome();setSceneView();syncBGM();$('startBtn').focus({preventScroll:true});
+  document.documentElement.style.setProperty('--accent','#18a993');document.documentElement.style.setProperty('--soft','#dff6ef');refreshHome();setSceneView();syncBGM();startTick();$('startBtn').focus({preventScroll:true});
  }
  function resetDialog(){
   openModal(`<button class="modal-close" data-cmd="cancelreset" aria-label="Đóng">×</button><div class="eyebrow">CA TRỰC MỚI</div><h2 id="modalTitle">Bắt đầu lại từ ca 01?</h2><p>Điểm lượt đầu, các ca đã làm và thời gian đang đọc của ca trực hiện tại sẽ được đặt lại. Âm thanh và cỡ chữ được giữ.</p><div class="modal-actions"><button class="btn primary" data-cmd="resetyes">Bắt đầu ca trực mới →</button><button class="btn secondary" data-cmd="cancelreset">Giữ ca trực hiện tại</button></div>`,'reset');
@@ -841,6 +1890,26 @@ function setSceneView(){
  }
  document.addEventListener('pointerdown',()=>{unlockAudio();},{once:true,passive:true});
  document.addEventListener('click',event=>{
+  const canvasEl=event.target.closest('.hospital-canvas');
+  if(canvasEl&&canvasEl.closest('#sceneHost')){
+   unlockAudio();
+   const rect=canvasEl.getBoundingClientRect(),rx=(event.clientX-rect.left)/Math.max(1,rect.width),ry=(event.clientY-rect.top)/Math.max(1,rect.height);
+   const actor=rx<.33?'doctor':rx>.74?'nurse':ry<.46?'virus':'patient';
+   if(actor==='virus'){tone(480,.08,0,.07,'triangle');tone(740,.11,.05,.06,'sine');}else tone(540,.07,0,.05,'sine');
+   showBubble(actor);
+   return;
+  }
+  const actorEl=event.target.closest('[data-actor]');
+  if(actorEl&&actorEl.closest('#sceneHost')){
+   unlockAudio();
+   const actor=actorEl.dataset.actor;
+   if(actor==='virus'){
+    actorEl.classList.remove('is-bonked');void actorEl.offsetWidth;actorEl.classList.add('is-bonked');
+    tone(480,.08,0,.07,'triangle');tone(740,.11,.05,.06,'sine');
+   }else tone(540,.07,0,.05,'sine');
+   showBubble(actor);
+   return;
+  }
   const option=event.target.closest('[data-option]');if(option){selectOption(Number(option.dataset.option));return;}
   const b=event.target.closest('[data-cmd]');if(!b||b.disabled)return;
   unlockAudio();const i=Number(b.dataset.index);
@@ -870,6 +1939,15 @@ function setSceneView(){
  $('startBtn').addEventListener('click',()=>{unlockAudio();if(safeSession(saved.lastIndex))startCase(saved.lastIndex);else if(done()===levels.length)showFinish();else startCase(saved.records.findIndex(r=>!r));});
  $('chooseBtn').addEventListener('click',showMap);$('vocabBtn').addEventListener('click',showVocab);$('teacherBtn').addEventListener('click',()=>showTeacher());$('restartBtn').addEventListener('click',resetDialog);
  $('confirmBtn').addEventListener('click',()=>{if(!state.paused&&!state.modal)resolve('answer');});
+ $('zoomBtn')?.addEventListener('click',()=>{
+  unlockAudio();
+  const closeup=window.Hospital3D?window.Hospital3D.zoom():$('stageCard').classList.toggle('is-closeup');
+  $('zoomBtn').setAttribute('aria-pressed',String(!!closeup));
+  $('zoomLabel').textContent=closeup?'Toàn cảnh':'Cận cảnh';
+  tone(closeup?720:540,.08,0,.05,'sine');
+  window.Hospital3D?.frame(performance.now(),state);
+  startTick();
+ });
  $('pauseBtn').addEventListener('click',showPause);$('helpBtn').addEventListener('click',showHelp);
  $('musicBtn').addEventListener('click',()=>{saved.music=!saved.music;if(saved.music&&!saved.sound)saved.sound=true;refreshTools();persist();if(saved.music){unlockAudio();tone(587,.09);}toast(saved.music?'Đã bật nhạc nền':'Đã tắt nhạc nền');});
  $('soundBtn').addEventListener('click',()=>{saved.sound=!saved.sound;refreshTools();persist();if(saved.sound){unlockAudio();tone(660,.12);}else{bgmDucked=false;try{speechSynthesis?.cancel();}catch(_){}}});
@@ -898,7 +1976,7 @@ function setSceneView(){
  window.addEventListener('pagehide',saveSession);
  function resize(){const vh=Math.round(window.visualViewport?.height||window.innerHeight);document.documentElement.style.setProperty('--vh',`${vh}px`);setSceneView();requestAnimationFrame(checkScroll);}
  window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
- $('homeArt').insertAdjacentHTML('afterbegin',drawScene(levels[0],true));refreshTools();refreshHome();resize();
+ $('homeArt').insertAdjacentHTML('afterbegin',drawScene(levels[0],true));window.Hospital3D?.mount('home',$('homeArt'),levels[0],true);refreshTools();refreshHome();resize();startTick();
 })();
 </script>
 </body></html>
